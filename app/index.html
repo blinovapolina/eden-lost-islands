@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EDEN: Lost Islands</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="photoDock"></div><div id="tip4" hidden></div><main id="game">
+<canvas id="world" width="960" height="650" aria-label="Интерактивная карта острова"></canvas>
+<header id="hud" hidden>
+ <div id="left8">
+ <section class="drawer8" id="isle8"><button class="grip8" aria-label="Остров" aria-expanded="true">‹</button><div class="quest">
+  <small>Остров I · Пробуждение</small>
+  <h2>Верни жизнь острову</h2>
+
+  <button id="journal"><img src="../assets/island01/ui/journal.png" alt=""><span id="journalLabel">Дневник Хранительницы</span></button>
+  <button id="map11">▦ Вид сверху</button><button id="plan">План заповедника</button><div id="land"><button id="clear">Расчистить</button><button id="dress">Плащи</button></div><div id="field"><button id="hand">Рука · Esc</button><button id="houses">⌂ Укрытия</button></div><div id="guide6"><b id="cycle"></b><button id="gift9">Дар дня</button></div><button id="pond" hidden>Восстановить заводь · 1 роса</button>
+ </div></section>
+ <section class="drawer8" id="tasks8"><button class="grip8" aria-label="Цели" aria-expanded="true">‹</button><div class="quest"><div id="goals" aria-live="polite"></div></div></section></div>
+ <div class="resources"><span id="lightStock" title="Свет для укрытий">☀ Свет <b id="lights10">0</b></span>
+  <span><img src="../assets/island01/ui/energy_twig.png" alt="Веточки"><b id="energy">32</b></span>
+  <span><img src="../assets/island01/ui/magic_star.png" alt="Заряды магии"><b id="magic">5</b></span>
+  <button id="pause" aria-label="Пауза"><img src="../assets/island01/ui/pause.png" alt=""></button>
+ </div>
+</header>
+<aside id="camera" hidden aria-label="Камера">
+ <button id="plus" aria-label="Приблизить">＋</button>
+ <button id="minus" aria-label="Отдалить">−</button>
+ <button id="resetCam" aria-label="Сброс камеры">⌂</button>
+</aside><div class="drawer8" id="tracks8"><button class="grip8" aria-label="Следы" aria-expanded="true">›</button><aside id="wildlife" hidden></aside></div><div id="gust11" hidden></div><div id="whisper" role="status" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<footer id="controls" hidden>
+ <div id="hint"></div>
+ <div class="bar" id="toolbar" role="group" aria-label="Инструменты острова" aria-describedby="hint"></div>
+ <div class="foot">
+  <button id="undo"><img src="../assets/island01/ui/undo.png" alt="">Отменить</button>
+  <span>ЛКМ — действие · Два пальца — камера · Щипок или ± — масштаб</span>
+  <button id="help">Как играть</button>
+ </div>
+</footer>
+<section id="menu" class="overlay menu"><div class="menu-inner"><small>ПРИРОДОСТРОИТЕЛЬНЫЙ СИМУЛЯТОР</small><h1>EDEN<span>Lost Islands</span></h1><p>Источник уснул, и звери покинули остров. Открой дневник пропавшей Хранительницы и верни им дом.</p><button id="start" class="primary">Начать путешествие</button><button id="continue">Продолжить</button><button id="menuHelp">Как играть</button><button id="settings">Настройки</button><small>ПРОТОТИП · ОСТРОВ I</small></div></section><section id="cinematic" class="overlay cinematic" hidden aria-label="Легенда первого острова">
+<video id="introVideo" playsinline preload="auto" muted></video>
+<div id="introFallback" class="intro-fallback" hidden>
+<img class="scene-landscape" src="../docs/design/world-art.jpg" alt="">
+<img class="scene-alive" src="../docs/design/eden-gameplay.png" alt="">
+<img class="scene-icon" src="../assets/sprites/icon_journal.png" alt="">
+</div>
+<div class="cinematic-controls"><button id="introVoice" type="button" aria-pressed="false">Озвучить легенду</button><button id="skipIntro" type="button">Пропустить ↵</button></div>
+<p id="introText" class="cinematic-caption" aria-live="off"></p>
+</section>
+<section id="modal" class="overlay modal" hidden><div class="paper" id="dialog" role="dialog" aria-modal="true"></div></section></main><script type="module" src="game.mjs"></script><div id="coachFocus" hidden></div><section id="coach" hidden aria-live="polite"><div class="coachHead"><span id="stepCount"></span><button id="skipCoach">Пропустить</button></div><strong id="stepTitle"></strong><div id="stepText"></div><footer><button id="prevCoach">← Назад</button><button id="nextCoach">Далее →</button></footer></section></body></html>
