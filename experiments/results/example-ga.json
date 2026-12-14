@@ -1,0 +1,2861 @@
+{
+  "method": "ga",
+  "seed": 41,
+  "revision": 0,
+  "goal": "balanced",
+  "cell": 13,
+  "budget": 64,
+  "runId": "search-3aa294b106243ef2",
+  "status": "ok",
+  "variables": {
+    "water": 1,
+    "yield": 1,
+    "nutrition": 1,
+    "growth": 3,
+    "seeds": 4,
+    "drought": 1,
+    "size": 1
+  },
+  "criterion": 0.44000000000000006,
+  "constraints": {
+    "O1": true,
+    "O2": true,
+    "O3": true,
+    "O4": true,
+    "O5": true,
+    "O6": true,
+    "O7": true,
+    "O8": true,
+    "O9": true
+  },
+  "allConstraintsPassed": true,
+  "elapsedMs": 50.357882,
+  "iterations": 9,
+  "iterationUnit": "generations_including_partial",
+  "nfe": 64,
+  "best": {
+    "genome": {
+      "water": 1,
+      "yield": 1,
+      "nutrition": 1,
+      "growth": 3,
+      "seeds": 4,
+      "drought": 1,
+      "size": 1
+    },
+    "morph": null,
+    "cut": 1,
+    "preferences": [],
+    "mutation": null,
+    "generation": 1,
+    "parents": [
+      2,
+      8
+    ],
+    "attempts": 1,
+    "score": 0.44000000000000006,
+    "water": 10,
+    "nfe": 10
+  },
+  "offspring": {
+    "genome": {
+      "water": 1,
+      "yield": 1,
+      "nutrition": 1,
+      "growth": 3,
+      "seeds": 4,
+      "drought": 1,
+      "size": 1
+    },
+    "morph": null,
+    "cut": 1,
+    "preferences": [],
+    "mutation": null,
+    "generation": 1,
+    "parents": [
+      2,
+      8
+    ],
+    "attempts": 1,
+    "score": 0.44000000000000006,
+    "water": 10,
+    "nfe": 10,
+    "parentIds": [
+      "lungwort",
+      "silver"
+    ],
+    "origin": {
+      "method": "ga",
+      "runId": "search-3aa294b106243ef2",
+      "day": 2,
+      "island": "awakening",
+      "normalizedParents": [],
+      "changes": [
+        {
+          "gene": "water",
+          "value": 1
+        },
+        {
+          "gene": "growth",
+          "value": 3
+        },
+        {
+          "gene": "seeds",
+          "value": 4
+        },
+        {
+          "gene": "drought",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "trace": {
+    "ruleset": "eco-r1",
+    "contextHash": "117330158f9dd45e",
+    "seed": 41,
+    "budget": 64,
+    "revision": 0,
+    "method": "ga",
+    "goal": "balanced",
+    "cell": 13,
+    "evaluations": [
+      {
+        "generation": 0,
+        "lineId": "lungwort",
+        "morph": null,
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 1
+      },
+      {
+        "generation": 0,
+        "lineId": "silver",
+        "morph": null,
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 2,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "score": 0.38999999999999996,
+        "water": 10,
+        "nfe": 2
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 2,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 0,
+        "parents": [
+          1,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.38999999999999996,
+        "water": 26,
+        "nfe": 3
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": null,
+        "generation": 0,
+        "parents": [
+          1,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.41749999999999987,
+        "water": 26,
+        "nfe": 4
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": null,
+        "generation": 0,
+        "parents": [
+          1,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.41749999999999987,
+        "water": 26,
+        "nfe": 5
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 2,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 0,
+        "parents": [
+          1,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.38999999999999996,
+        "water": 26,
+        "nfe": 6
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 2,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 0,
+        "parents": [
+          1,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.38999999999999996,
+        "water": 26,
+        "nfe": 7
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 0,
+        "parents": [
+          1,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 8
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 2,
+          "drought": 2,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": {
+          "gene": "drought",
+          "step": -1
+        },
+        "generation": 1,
+        "parents": [
+          8,
+          4
+        ],
+        "attempts": 2,
+        "score": 0.41749999999999987,
+        "water": 26,
+        "nfe": 9
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 1,
+        "parents": [
+          2,
+          8
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 10
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 1,
+        "parents": [
+          4,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.41749999999999987,
+        "water": 26,
+        "nfe": 11
+      },
+      {
+        "genome": {
+          "water": 2,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": {
+          "gene": "water",
+          "step": 1
+        },
+        "generation": 1,
+        "parents": [
+          2,
+          8
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 20,
+        "nfe": 12
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 1,
+        "parents": [
+          8,
+          2
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 13
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 1,
+        "parents": [
+          1,
+          8
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 14
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 1,
+        "parents": [
+          2,
+          4
+        ],
+        "attempts": 1,
+        "score": 0.41749999999999987,
+        "water": 10,
+        "nfe": 15
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 2,
+        "parents": [
+          10,
+          1
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 16
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": null,
+        "generation": 2,
+        "parents": [
+          15,
+          10
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 17
+      },
+      {
+        "genome": {
+          "water": 2,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 2,
+        "parents": [
+          12,
+          14
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 20,
+        "nfe": 18
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 2,
+        "parents": [
+          1,
+          10
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 19
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 3,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 2,
+        "parents": [
+          9,
+          13
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 20
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 2,
+          "seeds": 2,
+          "drought": 2,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": {
+          "gene": "growth",
+          "step": -1
+        },
+        "generation": 2,
+        "parents": [
+          14,
+          9
+        ],
+        "attempts": 1,
+        "score": 0.38999999999999996,
+        "water": 26,
+        "nfe": 21
+      },
+      {
+        "genome": {
+          "water": 2,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 3,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": {
+          "gene": "seeds",
+          "step": -1
+        },
+        "generation": 2,
+        "parents": [
+          12,
+          10
+        ],
+        "attempts": 1,
+        "score": 0.41749999999999987,
+        "water": 20,
+        "nfe": 22
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 3,
+        "parents": [
+          19,
+          17
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 23
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 3,
+        "parents": [
+          16,
+          18
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 24
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 3,
+        "parents": [
+          17,
+          20
+        ],
+        "attempts": 6,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 25
+      },
+      {
+        "genome": {
+          "water": 2,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 3,
+        "parents": [
+          18,
+          17
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 20,
+        "nfe": 26
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 3,
+        "parents": [
+          16,
+          20
+        ],
+        "attempts": 6,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 27
+      },
+      {
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 3,
+        "parents": [
+          19,
+          18
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 26,
+        "nfe": 28
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 3,
+        "parents": [
+          16,
+          20
+        ],
+        "attempts": 7,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 29
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 4,
+        "parents": [
+          10,
+          26
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 30
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 4,
+        "parents": [
+          24,
+          25
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 31
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 4,
+        "parents": [
+          24,
+          25
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 32
+      },
+      {
+        "genome": {
+          "water": 2,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 4,
+        "parents": [
+          26,
+          23
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 20,
+        "nfe": 33
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 4,
+        "parents": [
+          29,
+          26
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 34
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 4,
+        "parents": [
+          29,
+          24
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 35
+      },
+      {
+        "genome": {
+          "water": 2,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": {
+          "gene": "water",
+          "step": 1
+        },
+        "generation": 4,
+        "parents": [
+          10,
+          29
+        ],
+        "attempts": 2,
+        "score": 0.44000000000000006,
+        "water": 20,
+        "nfe": 36
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 5,
+        "parents": [
+          30,
+          32
+        ],
+        "attempts": 2,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 37
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": null,
+        "generation": 5,
+        "parents": [
+          31,
+          36
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 38
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 5,
+        "parents": [
+          31,
+          32
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 39
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 5,
+        "parents": [
+          31,
+          10
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 40
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 5,
+        "parents": [
+          34,
+          30
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 41
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 5,
+        "parents": [
+          35,
+          30
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 42
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 5,
+        "parents": [
+          30,
+          32
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 43
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 6,
+        "parents": [
+          39,
+          41
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 44
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": null,
+        "generation": 6,
+        "parents": [
+          38,
+          40
+        ],
+        "attempts": 2,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 45
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 6,
+        "parents": [
+          39,
+          10
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 46
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 6,
+        "parents": [
+          40,
+          38
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 47
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 6,
+        "parents": [
+          41,
+          38
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 48
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 6,
+        "parents": [
+          39,
+          37
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 49
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 6,
+        "parents": [
+          39,
+          42
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 50
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 7,
+        "parents": [
+          48,
+          47
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 51
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": null,
+        "generation": 7,
+        "parents": [
+          48,
+          45
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 52
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 7,
+        "parents": [
+          45,
+          44
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 53
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 7,
+        "parents": [
+          48,
+          49
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 54
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 1,
+        "preferences": [],
+        "mutation": null,
+        "generation": 7,
+        "parents": [
+          49,
+          44
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 55
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 7,
+        "parents": [
+          46,
+          48
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 56
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 6,
+        "preferences": [],
+        "mutation": null,
+        "generation": 7,
+        "parents": [
+          49,
+          47
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 57
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 8,
+        "parents": [
+          57,
+          55
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 58
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 8,
+        "parents": [
+          10,
+          55
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 59
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 4,
+        "preferences": [],
+        "mutation": null,
+        "generation": 8,
+        "parents": [
+          54,
+          53
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 60
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 8,
+        "parents": [
+          55,
+          52
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 61
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 3,
+        "preferences": [],
+        "mutation": null,
+        "generation": 8,
+        "parents": [
+          54,
+          56
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 62
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 5,
+        "preferences": [],
+        "mutation": null,
+        "generation": 8,
+        "parents": [
+          10,
+          51
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 63
+      },
+      {
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "morph": null,
+        "cut": 2,
+        "preferences": [],
+        "mutation": null,
+        "generation": 8,
+        "parents": [
+          55,
+          10
+        ],
+        "attempts": 1,
+        "score": 0.44000000000000006,
+        "water": 10,
+        "nfe": 64
+      }
+    ]
+  },
+  "forecasts": [
+    {
+      "kind": "best",
+      "genome": {
+        "water": 1,
+        "yield": 1,
+        "nutrition": 1,
+        "growth": 3,
+        "seeds": 4,
+        "drought": 1,
+        "size": 1
+      },
+      "criterion": 0.44000000000000006,
+      "water": 10,
+      "rows": [
+        {
+          "day": 3,
+          "dry": true,
+          "start": 21,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 3,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            0,
+            0
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            0,
+            0
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": []
+        },
+        {
+          "day": 4,
+          "dry": true,
+          "start": 23,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 5,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 4,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 5,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 6,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 7,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "dry": true,
+          "start": 23,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 5,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 8,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "dry": true,
+          "start": 23,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 5,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 9,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 10,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 11,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 12,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "territory": true,
+        "water": true,
+        "growth": true,
+        "animals": true,
+        "restorationEvents": []
+      }
+    },
+    {
+      "kind": "offspring",
+      "genome": {
+        "water": 1,
+        "yield": 1,
+        "nutrition": 1,
+        "growth": 3,
+        "seeds": 4,
+        "drought": 1,
+        "size": 1
+      },
+      "criterion": 0.44000000000000006,
+      "water": 10,
+      "rows": [
+        {
+          "day": 3,
+          "dry": true,
+          "start": 21,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 3,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            0,
+            0
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            0,
+            0
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": []
+        },
+        {
+          "day": 4,
+          "dry": true,
+          "start": 23,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 5,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 4,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 5,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 6,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 6,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 7,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 8,
+          "dry": true,
+          "start": 23,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 5,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 8,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 9,
+          "dry": true,
+          "start": 23,
+          "replenishment": 6,
+          "available": 24,
+          "overflow": 5,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 9,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 10,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 11,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 11,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "dry": false,
+          "start": 23,
+          "replenishment": 14,
+          "available": 24,
+          "overflow": 13,
+          "end": 23,
+          "allocations": [
+            {
+              "plantId": "forecast",
+              "cell": 13,
+              "demand": 1,
+              "received": 1
+            }
+          ],
+          "food": [
+            1,
+            3
+          ],
+          "consumed": [
+            0,
+            0
+          ],
+          "spoiled": [
+            1,
+            3
+          ],
+          "hungry": [
+            false,
+            false
+          ],
+          "animalsBefore": [
+            0,
+            0
+          ],
+          "animalsAfter": [
+            0,
+            0
+          ],
+          "alive": 1,
+          "blight": 3,
+          "healthy": false,
+          "qualified": false,
+          "events": [
+            {
+              "type": "Harvest",
+              "day": 12,
+              "plantId": "forecast",
+              "cell": 13,
+              "food": [
+                1,
+                3
+              ],
+              "seeds": 4
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "territory": true,
+        "water": true,
+        "growth": true,
+        "animals": true,
+        "restorationEvents": []
+      }
+    }
+  ],
+  "ecologicalRestoration": {
+    "condition": "O10 is an ecological outcome, not a feasibility filter",
+    "alreadyRestored": false,
+    "forecasts": [
+      {
+        "kind": "best",
+        "restorationDays": []
+      },
+      {
+        "kind": "offspring",
+        "restorationDays": []
+      }
+    ]
+  },
+  "contextUnchanged": true
+}
