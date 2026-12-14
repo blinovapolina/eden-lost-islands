@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="930" viewBox="0 0 1220 930">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#536476"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="610" y="36" font-family="DejaVu Sans" font-size="24" font-weight="bold" text-anchor="middle" fill="#243747">EDEN · Игровой цикл восстановления</text>
+<polyline points="610,120 610,145" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="610,210 610,245" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="610,315 610,345" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="460,390 360,390" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="398.4" y="367.0" width="23.2" height="17" fill="white"/>
+<text x="410.0" y="380.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >GA</text>
+<polyline points="760,390 860,390" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="798.4" y="367.0" width="23.2" height="17" fill="white"/>
+<text x="810.0" y="380.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >SA</text>
+<polyline points="610,435 610,475" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="647.8" y="442.0" width="40.4" height="17" fill="white"/>
+<text x="668.0" y="455.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >Уход</text>
+<polyline points="202,455 202,510 430,510" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="226.9" y="469.5" width="66.19999999999999" height="17" fill="white"/>
+<text x="260.0" y="482.5" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >Решение</text>
+<polyline points="1017,455 1017,510 790,510" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="1041.9" y="469.5" width="66.19999999999999" height="17" fill="white"/>
+<text x="1075.0" y="482.5" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >Решение</text>
+<polyline points="610,545 610,585" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="610,650 610,690" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="460,737 360,737" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="394.1" y="714.0" width="31.799999999999997" height="17" fill="white"/>
+<text x="410.0" y="727.0" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >Нет</text>
+<polyline points="45,727 20,727 20,280 430,280" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="141.1" y="255" width="117.8" height="17" fill="white"/>
+<text x="200" y="268" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >Новая попытка</text>
+<polyline points="610,785 610,840" fill="none" stroke="#536476" stroke-width="2" marker-end="url(#a)"/>
+<rect x="656.4" y="799.5" width="23.2" height="17" fill="white"/>
+<text x="668.0" y="812.5" font-family="DejaVu Sans" font-size="14" text-anchor="middle" fill="#354759" >Да</text>
+<rect x="430" y="72" width="360" height="48" rx="24.0" fill="#e9f4e9" stroke="#477850" stroke-width="2"/>
+<text x="610.0" y="102.0" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Начало партии</text>
+<rect x="430" y="145" width="360" height="65" rx="10" fill="#eef4fa" stroke="#4c6480" stroke-width="2"/>
+<text x="610.0" y="183.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Родник, русло, первый посев</text>
+<rect x="430" y="245" width="360" height="70" rx="10" fill="#eef4fa" stroke="#4c6480" stroke-width="2"/>
+<text x="610.0" y="274.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Наблюдать воду, рост, корм</text>
+<text x="610.0" y="297.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">и животных</text>
+<polygon points="610.0,345 760,390.0 610.0,435 460,390.0" fill="#fff6de" stroke="#997529" stroke-width="2"/>
+<text x="610.0" y="396.0" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Выбрать действие</text>
+<rect x="45" y="355" width="315" height="100" rx="10" fill="#e9e5f7" stroke="#65549c" stroke-width="2"/>
+<text x="202.5" y="399.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">GA: родители, цель, признаки</text>
+<text x="202.5" y="422.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Предпросмотр и подтверждение</text>
+<rect x="860" y="355" width="315" height="100" rx="10" fill="#e9e5f7" stroke="#65549c" stroke-width="2"/>
+<text x="1017.5" y="399.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">SA: зрелая посадка, партия</text>
+<text x="1017.5" y="422.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Предпросмотр и подтверждение</text>
+<rect x="430" y="475" width="360" height="70" rx="10" fill="#eef4fa" stroke="#4c6480" stroke-width="2"/>
+<text x="610.0" y="504.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Посадка, сбор, помощь</text>
+<text x="610.0" y="527.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">или ожидание</text>
+<rect x="430" y="585" width="360" height="65" rx="10" fill="#eef4fa" stroke="#4c6480" stroke-width="2"/>
+<text x="610.0" y="612.0" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Природный переход: сутки</text>
+<text x="610.0" y="635.0" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Обратная связь</text>
+<polygon points="610.0,690 760,737.5 610.0,785 460,737.5" fill="#fff6de" stroke="#997529" stroke-width="2"/>
+<text x="610.0" y="743.5" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">О10 выполнено?</text>
+<rect x="45" y="690" width="315" height="75" rx="10" fill="#fff0e8" stroke="#ab6540" stroke-width="2"/>
+<text x="202.5" y="722.0" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Скорректировать стратегию</text>
+<text x="202.5" y="745.0" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">или восстановить ресурсы</text>
+<rect x="430" y="840" width="360" height="58" rx="29.0" fill="#e9f4e9" stroke="#477850" stroke-width="2"/>
+<text x="610.0" y="875.0" font-family="DejaVu Sans" font-size="17" text-anchor="middle" fill="#243747">Письмо, финал, свободная игра</text>
+</svg>
