@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="data-model" id="data-model">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1435" pageHeight="858" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="campaign" value="Campaign (сохранение Store)&#10;────────────────&#10;revision, seed, rngState&#10;activeIsland, lastIsland&#10;receipts[], settings, journal, runs" style="whiteSpace=wrap;html=0;fillColor=#E4F1E8;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300.7518" y="66.0" width="319.4964" height="135.0" as="geometry" />
+        </mxCell>
+        <mxCell id="islands" value="IslandState&#10;────────────────&#10;PK id; day, stage&#10;water, food, animals, blight&#10;window, manual, флаги" style="whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="338.99760000000003" y="481.5" width="276.0048" height="135.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lines" value="Line&#10;────────────────&#10;PK id; genome (7 полей)&#10;parentIds[], generation&#10;origin, name" style="whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="663.0018" y="481.5" width="251.9964" height="135.0" as="geometry" />
+        </mxCell>
+        <mxCell id="lots" value="SeedLot&#10;────────────────&#10;PK id; FK lineId&#10;count, day, sourcePlantId?" style="whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="24.001199999999983" y="491.2524" width="266.99760000000003" height="115.49519999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="plant" value="Plant&#10;────────────────&#10;PK id (в острове)&#10;FK lineId; cell UNIQUE&#10;progress60, stress" style="whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="676.5018" y="699.0" width="224.9964" height="135.0" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" value="HarvestBatch&#10;────────────────&#10;FK plantId (UNIQUE)&#10;day = island.day&#10;remaining" style="whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="303.7518" y="699.0" width="211.4964" height="135.0" as="geometry" />
+        </mxCell>
+        <mxCell id="context" value="Context (вычислительный снимок)&#10;────────────────&#10;island: IslandState&#10;lines: словарь Line" style="whiteSpace=wrap;html=0;fillColor=#FFF1D9;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="726.7494" y="283.5024" width="352.5012" height="115.49519999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="req" value="SearchRequest&#10;────────────────&#10;method, seed, revision, context&#10;поля режима" style="whiteSpace=wrap;html=0;fillColor=#FFF1D9;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="998.2488000000001" y="75.75240000000001" width="313.50239999999997" height="115.49519999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="res" value="SearchResult / отчёт CLI&#10;────────────────&#10;runId, status, best, offspring&#10;trace, constraints, F, NFE" style="whiteSpace=wrap;html=0;fillColor=#FFF1D9;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1127.25" y="283.5024" width="283.5" height="115.49519999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="1 : 1..*" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=diamond;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="campaign" target="islands">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="1 : 0..*" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=diamond;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="campaign" target="lines">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="1 : 0..*" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=diamond;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="campaign" target="lots">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="1 : 0..6" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=diamond;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="islands" target="plant">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="1 : 0..6" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=diamond;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="islands" target="batch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="N : 1 / lineId" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="lots" target="lines">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="N : 1 / lineId" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="plant" target="lines">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" value="0..1 : 1 / plantId" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="batch" target="plant">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" value="снимок одного острова" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=open;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="context" target="islands">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" value="снимок словаря" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=open;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="context" target="lines">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" value="1 : 1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=none;endFill=1;startArrow=diamond;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="req" target="context">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge11" value="порождает" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=open;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="req" target="res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Логическая модель данных · снимок и сохранение" style="text;html=0;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="24" y="0" width="1386.75" height="29" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

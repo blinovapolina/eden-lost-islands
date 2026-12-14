@@ -1,0 +1,29 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="Логическая модель данных · снимок и сохранение", labelloc=t, splines=polyline, dpi=150];
+node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
+campaign [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E4F1E8" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">Campaign (сохранение Store)</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">revision, seed, rngState<BR/>activeIsland, lastIsland<BR/>receipts[], settings, journal, runs</TD></TR></TABLE>>, shape=plain, fillcolor="#E4F1E8"];
+islands [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">IslandState</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">PK id; day, stage<BR/>water, food, animals, blight<BR/>window, manual, флаги</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
+lines [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">Line</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">PK id; genome (7 полей)<BR/>parentIds[], generation<BR/>origin, name</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
+lots [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">SeedLot</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">PK id; FK lineId<BR/>count, day, sourcePlantId?</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
+plant [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">Plant</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">PK id (в острове)<BR/>FK lineId; cell UNIQUE<BR/>progress60, stress</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
+batch [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">HarvestBatch</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">FK plantId (UNIQUE)<BR/>day = island.day<BR/>remaining</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
+context [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#FFF1D9" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">Context (вычислительный снимок)</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">island: IslandState<BR/>lines: словарь Line</TD></TR></TABLE>>, shape=plain, fillcolor="#FFF1D9"];
+req [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#FFF1D9" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">SearchRequest</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">method, seed, revision, context<BR/>поля режима</TD></TR></TABLE>>, shape=plain, fillcolor="#FFF1D9"];
+res [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#FFF1D9" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">SearchResult / отчёт CLI</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">runId, status, best, offspring<BR/>trace, constraints, F, NFE</TD></TR></TABLE>>, shape=plain, fillcolor="#FFF1D9"];
+campaign -> islands [label="1 : 1..*", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
+campaign -> lines [label="1 : 0..*", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
+campaign -> lots [label="1 : 0..*", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
+islands -> plant [label="1 : 0..6", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
+islands -> batch [label="1 : 0..6", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
+plant -> lines [label="N : 1 / lineId", style=solid, arrowhead=none, arrowtail=none, dir=forward];
+lots -> lines [label="N : 1 / lineId", style=solid, arrowhead=none, arrowtail=none, dir=forward];
+batch -> plant [label="0..1 : 1 / plantId", style=solid, arrowhead=none, arrowtail=none, dir=forward];
+context -> islands [label="снимок одного острова", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+context -> lines [label="снимок словаря", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+req -> context [label="1 : 1", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
+req -> res [label="порождает", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+{rank=same; campaign; req;}
+{rank=same; lots; islands; lines;}
+{rank=same; plant; batch;}
+}

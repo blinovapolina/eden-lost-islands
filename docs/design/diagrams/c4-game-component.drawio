@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="c4-game-component" id="c4-game-component">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1170" pageHeight="857" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="group0" value="Браузерный клиент: целевые связи — пунктир" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#91A5B4;verticalAlign=top;align=center;fontSize=14;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="36.0" y="181.5" width="852.0" height="638.625" as="geometry" />
+        </mxCell>
+        <mxCell id="player" value="Игрок [Person]" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E4F1E8;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="284.2488" y="66.0" width="178.5024" height="54.0" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="Экран сада, панель методов, индикаторы&#10;[Component: проектируемый UI]" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFF1D9;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="153.00179999999997" y="235.50006" width="440.99640000000005" height="65.99988" as="geometry" />
+        </mxCell>
+        <mxCell id="adapter" value="Адаптер действий и поиска&#10;[Component: проектируемое подключение]&#10;Снимок, параметры, проверка revision" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFF1D9;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="147.7476" y="383.99982" width="451.5048" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="store" value="Управление состоянием&#10;[Component: store.mjs]&#10;read, dispatch; CommitRun не реализован" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="444.7506" y="551.99982" width="430.49879999999996" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="search" value="Методы&#10;[Component: search.mjs]&#10;search(request), evaluateGenome" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="47.25059999999999" y="551.99982" width="349.4988" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="eco" value="Модель&#10;[Component: eco.mjs]&#10;advance, forecast, validate" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="407.2488" y="722.62482" width="286.50239999999997" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="Сохранение JSON&#10;[External: Storage API]" style="shape=cylinder3;whiteSpace=wrap;html=0;fillColor=#F0F2F4;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="899.9988" y="719.99988" width="246.0024" height="90.75024" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="Действия / экран" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="player" target="ui">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="Команды и обратная связь / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ui" target="adapter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="read, dispatch / JS; CommitRun — цель" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="adapter" target="store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="search(request) / JS (цель)" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="adapter" target="search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="advance, validate / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="store" target="eco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="getItem / setItem / JSON" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="store" target="storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="forecast / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="search" target="eco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="C4 · Компоненты игрового клиента (целевая интеграция)" style="text;html=0;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="24" y="0" width="1122.0" height="29" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

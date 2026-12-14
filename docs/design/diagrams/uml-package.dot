@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="UML · Пакеты и зависимости исходного кода", labelloc=t, splines=polyline, dpi=150];
+node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
+src [label="app/src\nCLI, runner, validation", shape=folder, fillcolor="#E8F0F7"];
+core [label="app/core\neco, search, store", shape=folder, fillcolor="#E8F0F7"];
+test [label="app/tests\nмодульные и CLI-тесты", shape=folder, fillcolor="#E4F1E8"];
+data [label="app/data\nконтрольные JSON, fixtures", shape=folder, fillcolor="#F0F2F4"];
+exp [label="experiments/scripts\ncompare, policies, plots", shape=folder, fillcolor="#E4F1E8"];
+out [label="experiments/results\nCSV и JSON", shape=folder, fillcolor="#F0F2F4"];
+docs [label="docs / docs/design\nописания и контракты", shape=folder, fillcolor="#F0F2F4"];
+src -> core [label="«import»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+test -> src [label="«use»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+test -> core [label="«import»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+test -> data [label="«read»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+src -> data [label="«read» путь из CLI", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+exp -> core [label="«import»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+exp -> data [label="«read»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+exp -> out [label="«write»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+docs -> src [label="«trace»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+docs -> out [label="«reference»", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
+{rank=same; test; exp; docs;}
+{rank=same; core; data; out;}
+}

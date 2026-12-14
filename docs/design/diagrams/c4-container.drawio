@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="c4-container" id="c4-container">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="951" pageHeight="558" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="group0" value="EDEN: два процесса; общее ядро ES-модулей в исходниках" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#91A5B4;verticalAlign=top;align=center;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="36.0" y="193.5" width="879.0" height="151.5" as="geometry" />
+        </mxCell>
+        <mxCell id="u" value="Студент / преподаватель&#10;[Person]" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E4F1E8;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="334.50059999999996" y="66.00005999999999" width="281.9988" height="65.99988" as="geometry" />
+        </mxCell>
+        <mxCell id="cli" value="Вычислительное приложение&#10;[Container: Node.js / ES modules]&#10;CLI, проверка, методы, модель" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110.9982" y="247.49982" width="342.0036" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="game" value="Игровой клиент&#10;[Container: браузер / JavaScript]&#10;Целевой интерфейс и адаптер" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFF1D9;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="501.75" y="247.49982" width="337.5" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="file" value="Файлы запроса и результата&#10;[External: JSON]" style="shape=cylinder3;whiteSpace=wrap;html=0;fillColor=#F0F2F4;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="123.0024" y="428.91438" width="317.9952" height="90.75024" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="Локальное сохранение&#10;[External: Storage API]&#10;Целевой браузерный маршрут" style="shape=cylinder3;whiteSpace=wrap;html=0;fillColor=#F0F2F4;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="504.75239999999997" y="415.5105" width="331.4952" height="117.55799999999999" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="Запуск node / аргумент пути" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="u" target="cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="Действия / экран (цель)" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="u" target="game">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="fs.readFileSync / stdout → файл" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cli" target="file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="getItem / setItem (цель)" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="game" target="local">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="C4 · Контейнеры EDEN" style="text;html=0;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="24" y="0" width="903.0" height="29" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

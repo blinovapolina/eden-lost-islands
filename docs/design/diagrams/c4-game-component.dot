@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="C4 · Компоненты игрового клиента (целевая интеграция)", labelloc=t, splines=polyline, dpi=150];
+node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
+player [label="Игрок [Person]", shape=box, fillcolor="#E4F1E8"];
+ui [label="Экран сада, панель методов, индикаторы\n[Component: проектируемый UI]", shape=box, fillcolor="#FFF1D9"];
+adapter [label="Адаптер действий и поиска\n[Component: проектируемое подключение]\nСнимок, параметры, проверка revision", shape=box, fillcolor="#FFF1D9"];
+store [label="Управление состоянием\n[Component: store.mjs]\nread, dispatch; CommitRun не реализован", shape=box, fillcolor="#E8F0F7"];
+search [label="Методы\n[Component: search.mjs]\nsearch(request), evaluateGenome", shape=box, fillcolor="#E8F0F7"];
+eco [label="Модель\n[Component: eco.mjs]\nadvance, forecast, validate", shape=box, fillcolor="#E8F0F7"];
+storage [label="Сохранение JSON\n[External: Storage API]", shape=cylinder, fillcolor="#F0F2F4"];
+subgraph cluster_0 { label="Браузерный клиент: целевые связи — пунктир"; color="#91A5B4"; style="dashed"; ui; adapter; store; search; eco; }
+player -> ui [label="Действия / экран", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
+ui -> adapter [label="Команды и обратная связь / JS", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
+adapter -> store [label="read, dispatch / JS; CommitRun — цель", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
+adapter -> search [label="search(request) / JS (цель)", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
+store -> eco [label="advance, validate / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+search -> eco [label="forecast / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+store -> storage [label="getItem / setItem / JSON", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+}

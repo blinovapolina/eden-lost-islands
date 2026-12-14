@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="C4 · Компоненты вычислительного контейнера", labelloc=t, splines=polyline, dpi=150];
+node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
+file [label="Входной файл JSON\n[External]", shape=note, fillcolor="#F0F2F4"];
+cli [label="Ввод / вывод\n[Component: cli.mjs]\nЧтение, JSON.parse, stdout / stderr", shape=box, fillcolor="#E8F0F7"];
+runner [label="Оркестратор и верификация\n[Component: runner.mjs]\nsolve, runSearch, chain", shape=box, fillcolor="#E8F0F7"];
+valid [label="Валидация\n[Component: validation.mjs]\nvalidateRequest, validateContext", shape=box, fillcolor="#E8F0F7"];
+search [label="Методы оптимизации\n[Component: search.mjs]\nsearch, genetic, annealing, evaluateGenome", shape=box, fillcolor="#E8F0F7"];
+eco [label="Модель экосистемы\n[Component: eco.mjs]\nvalidGenome, validate, advance, forecast", shape=box, fillcolor="#E8F0F7"];
+out [label="Результат / диагностика\n[External: stdout / stderr]", shape=note, fillcolor="#F0F2F4"];
+subgraph cluster_0 { label="Вычислительное приложение (реализовано)"; color="#91A5B4"; style="rounded"; cli; runner; valid; search; eco; }
+file -> cli [label="Файл UTF-8 / node:fs", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+cli -> runner [label="solve(input) / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+runner -> valid [label="validateRequest(x) / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+runner -> search [label="search, evaluateGenome / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+runner -> eco [label="advance, validate / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+valid -> eco [label="validGenome, validate / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+search -> eco [label="forecast, validGenome / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+cli -> out [label="JSON / сообщение, exit 0 или 2", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+}

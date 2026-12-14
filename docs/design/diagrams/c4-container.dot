@@ -1,0 +1,16 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="C4 · Контейнеры EDEN", labelloc=t, splines=polyline, dpi=150];
+node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
+u [label="Студент / преподаватель\n[Person]", shape=box, fillcolor="#E4F1E8"];
+cli [label="Вычислительное приложение\n[Container: Node.js / ES modules]\nCLI, проверка, методы, модель", shape=box, fillcolor="#E8F0F7"];
+game [label="Игровой клиент\n[Container: браузер / JavaScript]\nЦелевой интерфейс и адаптер", shape=box, fillcolor="#FFF1D9"];
+file [label="Файлы запроса и результата\n[External: JSON]", shape=cylinder, fillcolor="#F0F2F4"];
+local [label="Локальное сохранение\n[External: Storage API]\nЦелевой браузерный маршрут", shape=cylinder, fillcolor="#F0F2F4"];
+subgraph cluster_0 { label="EDEN: два процесса; общее ядро ES-модулей в исходниках"; color="#91A5B4"; style="rounded"; cli; game; }
+u -> cli [label="Запуск node / аргумент пути", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+u -> game [label="Действия / экран (цель)", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
+cli -> file [label="fs.readFileSync / stdout → файл", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+game -> local [label="getItem / setItem (цель)", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
+{rank=same; file; local;}
+}

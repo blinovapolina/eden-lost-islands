@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="c4-component" id="c4-component">
+    <mxGraphModel dx="1000" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1458" pageHeight="885" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="group0" value="Вычислительное приложение (реализовано)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#91A5B4;verticalAlign=top;align=center;fontSize=14;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="36.0" y="193.5" width="1110.0" height="655.5" as="geometry" />
+        </mxCell>
+        <mxCell id="file" value="Входной файл JSON&#10;[External]" style="shape=note;whiteSpace=wrap;html=0;fillColor=#F0F2F4;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="808.5006" y="66.00005999999999" width="227.99880000000002" height="65.99988" as="geometry" />
+        </mxCell>
+        <mxCell id="cli" value="Ввод / вывод&#10;[Component: cli.mjs]&#10;Чтение, JSON.parse, stdout / stderr" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="742.5018" y="247.49982" width="359.9964" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="runner" value="Оркестратор и верификация&#10;[Component: runner.mjs]&#10;solve, runSearch, chain" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="579.0024" y="415.49982" width="317.9952" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" value="Валидация&#10;[Component: validation.mjs]&#10;validateRequest, validateContext" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48.75" y="583.49982" width="337.5" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="search" value="Методы оптимизации&#10;[Component: search.mjs]&#10;search, genetic, annealing, evaluateGenome" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="435.00059999999996" y="583.49982" width="443.9988000000001" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="eco" value="Модель экосистемы&#10;[Component: eco.mjs]&#10;validGenome, validate, advance, forecast" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="449.2512" y="751.49982" width="415.49760000000003" height="85.50036" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="Результат / диагностика&#10;[External: stdout / stderr]" style="shape=note;whiteSpace=wrap;html=0;fillColor=#F0F2F4;strokeColor=#526A7D;fontColor=#243C50;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1157.9976" y="425.25006" width="276.0048" height="65.99988" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" value="Файл UTF-8 / node:fs" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="file" target="cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" value="solve(input) / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cli" target="runner">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" value="JSON / сообщение, exit 0 или 2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="cli" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" value="validateRequest(x) / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="runner" target="valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" value="search, evaluateGenome / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="runner" target="search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" value="advance, validate / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="runner" target="eco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" value="validGenome, validate / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="valid" target="eco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" value="forecast, validGenome / JS" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526A7D;fontColor=#243C50;fontSize=13;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="search" target="eco">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="C4 · Компоненты вычислительного контейнера" style="text;html=0;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="24" y="0" width="1410.0" height="29" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
