@@ -1,0 +1,6 @@
+{
+  "seed":41,"day":3,"stage":2,"water":2,"animals":[1,1],"stable":5,"win":true,"readLetter":true,
+  "cloak":2,"finds":{"rabbit":true,"butterfly":true},"traces":["rabbit","butterfly"],
+  "lines":[{"name":"Ива 🌿","g":[4,0,1,1,1,5],"count":3,"note":"У воды"}],
+  "beds":{"13":{"id":0,"age":1,"collected":3}}
+}

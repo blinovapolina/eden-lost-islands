@@ -1,0 +1,122 @@
+{
+  "method": "chain",
+  "seed": 41,
+  "revision": 0,
+  "context": {
+    "island": {
+      "id": "awakening",
+      "day": 0,
+      "stage": 2,
+      "plants": [],
+      "ledger": [],
+      "water": 12,
+      "food": [
+        0,
+        0
+      ],
+      "animals": [
+        0,
+        0
+      ],
+      "stressDays": 0,
+      "blight": 3,
+      "stable": 0,
+      "restored": false,
+      "clues": [],
+      "letter": false,
+      "chapterComplete": false,
+      "rng": 41,
+      "weather": {
+        "dry": null,
+        "nextDry": false
+      },
+      "cursor": 0,
+      "window": [],
+      "manual": {
+        "water": [],
+        "cleared": false
+      }
+    },
+    "lines": {
+      "lungwort": {
+        "id": "lungwort",
+        "name": "Медуница",
+        "genome": {
+          "water": 3,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        },
+        "generation": 0
+      },
+      "apple": {
+        "id": "apple",
+        "name": "Яблоня",
+        "genome": {
+          "water": 4,
+          "yield": 4,
+          "nutrition": 2,
+          "growth": 2,
+          "seeds": 1,
+          "drought": 0,
+          "size": 4
+        },
+        "generation": 0
+      },
+      "silver": {
+        "id": "silver",
+        "name": "Серебрянка",
+        "genome": {
+          "water": 1,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 2,
+          "seeds": 2,
+          "drought": 3,
+          "size": 1
+        },
+        "generation": 0
+      },
+      "cranberry": {
+        "id": "cranberry",
+        "name": "Брусника",
+        "genome": {
+          "water": 2,
+          "yield": 3,
+          "nutrition": 2,
+          "growth": 2,
+          "seeds": 1,
+          "drought": 1,
+          "size": 2
+        },
+        "generation": 0
+      }
+    }
+  },
+  "ga": {
+    "parents": [
+      "lungwort",
+      "silver"
+    ],
+    "preferred": [],
+    "cell": 13,
+    "goal": "nectar",
+    "budget": 32
+  },
+  "sa": {
+    "cell": 15,
+    "goal": "fruit",
+    "budget": 32,
+    "strength": "strong",
+    "maxDays": 10
+  },
+  "second": {
+    "cell": 20,
+    "goal": "balanced",
+    "budget": 8,
+    "parentId": "cranberry"
+  }
+}

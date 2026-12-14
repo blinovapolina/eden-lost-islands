@@ -1,0 +1,18 @@
+{
+  "seed": 41,
+  "stage": 2,
+  "startWater": 0,
+  "startBlight": 6,
+  "lines": [
+    {"id":"fruit","genome":[1,3,2,1,1,0,1],"cells":[7,13]},
+    {"id":"nectar","genome":[1,1,1,4,4,0,1],"cells":[15,20,21]}
+  ],
+  "expected": {
+    "firstButterfly":2,
+    "firstRabbit":6,
+    "matureFood":[15,9],
+    "firstRestored":15,
+    "finalWater":19,
+    "finalAnimals":[3,2]
+  }
+}

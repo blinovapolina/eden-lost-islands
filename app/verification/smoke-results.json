@@ -1,0 +1,171 @@
+{
+  "ga": {
+    "method": "ga",
+    "seed": 41,
+    "status": "ok",
+    "variables": {
+      "water": 1,
+      "yield": 1,
+      "nutrition": 1,
+      "growth": 3,
+      "seeds": 4,
+      "drought": 1,
+      "size": 1
+    },
+    "criterion": 0.44000000000000006,
+    "constraints": {
+      "O1": true,
+      "O2": true,
+      "O3": true,
+      "O4": true,
+      "O5": true,
+      "O6": true,
+      "O7": true,
+      "O8": true,
+      "O9": true
+    },
+    "allConstraintsPassed": true,
+    "elapsedMs": 41.606818,
+    "iterations": 9,
+    "nfe": 64,
+    "contextUnchanged": true
+  },
+  "sa": {
+    "method": "sa",
+    "seed": 41,
+    "status": "ok",
+    "variables": {
+      "water": 2,
+      "yield": 3,
+      "nutrition": 3,
+      "growth": 2,
+      "seeds": 1,
+      "drought": 2,
+      "size": 1
+    },
+    "criterion": 0.5850000000000002,
+    "constraints": {
+      "O1": true,
+      "O2": true,
+      "O3": true,
+      "O4": true,
+      "O5": true,
+      "O6": true,
+      "O7": true,
+      "O8": true,
+      "O9": true
+    },
+    "allConstraintsPassed": true,
+    "elapsedMs": 47.615698,
+    "iterations": 63,
+    "nfe": 64,
+    "contextUnchanged": true
+  },
+  "chain": {
+    "method": "chain",
+    "seed": 41,
+    "status": "completed",
+    "variables": {
+      "water": 2,
+      "yield": 3,
+      "nutrition": 2,
+      "growth": 2,
+      "seeds": 1,
+      "drought": 1,
+      "size": 2
+    },
+    "criterion": 0.6100000000000001,
+    "constraints": {
+      "O1": true,
+      "O2": true,
+      "O3": true,
+      "O4": true,
+      "O5": true,
+      "O6": true,
+      "O7": true,
+      "O8": true,
+      "O9": true
+    },
+    "allConstraintsPassed": true,
+    "elapsedMs": 64.432883,
+    "iterations": [
+      {
+        "method": "ga",
+        "count": 5,
+        "unit": "generations_including_partial"
+      },
+      {
+        "method": "sa",
+        "count": 31,
+        "unit": "evaluated_neighbor_attempts"
+      },
+      {
+        "method": "ga",
+        "count": 1,
+        "unit": "generations_including_partial"
+      }
+    ],
+    "nfe": 72,
+    "contextUnchanged": true,
+    "stages": [
+      {
+        "method": "ga",
+        "goal": "nectar",
+        "cell": 13,
+        "criterion": 0.4625,
+        "nfe": 32,
+        "iterations": 5,
+        "status": "ok",
+        "variables": {
+          "water": 2,
+          "yield": 1,
+          "nutrition": 1,
+          "growth": 3,
+          "seeds": 4,
+          "drought": 1,
+          "size": 1
+        }
+      },
+      {
+        "method": "sa",
+        "goal": "fruit",
+        "cell": 15,
+        "criterion": 0.5850000000000001,
+        "nfe": 32,
+        "iterations": 31,
+        "status": "ok",
+        "variables": {
+          "water": 2,
+          "yield": 2,
+          "nutrition": 2,
+          "growth": 2,
+          "seeds": 3,
+          "drought": 2,
+          "size": 1
+        }
+      },
+      {
+        "method": "ga",
+        "goal": "balanced",
+        "cell": 20,
+        "criterion": 0.6100000000000001,
+        "nfe": 8,
+        "iterations": 1,
+        "status": "ok",
+        "variables": {
+          "water": 2,
+          "yield": 3,
+          "nutrition": 2,
+          "growth": 2,
+          "seeds": 1,
+          "drought": 1,
+          "size": 2
+        }
+      }
+    ]
+  },
+  "invalid": {
+    "exitCode": 2,
+    "stderr": "Ошибка: context.lines.lungwort.genome.water: ожидается целое число от 1 до 4"
+  }
+}
