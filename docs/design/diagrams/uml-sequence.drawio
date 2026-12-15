@@ -17,7 +17,7 @@
             <mxPoint x="115" y="970" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="p1" value="cli.mjs&#10;ввод-вывод" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
+        <mxCell id="p1" value="next-cli.mjs&#10;ввод-вывод" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
           <mxGeometry x="261" y="52" width="198" height="54" as="geometry" />
         </mxCell>
         <mxCell id="l3" value="" style="edgeStyle=none;endArrow=none;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
@@ -26,7 +26,7 @@
             <mxPoint x="360" y="970" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="p2" value="runner.mjs&#10;solve / chain" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
+        <mxCell id="p2" value="next-runner.mjs&#10;solve / chain" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
           <mxGeometry x="501" y="52" width="198" height="54" as="geometry" />
         </mxCell>
         <mxCell id="l4" value="" style="edgeStyle=none;endArrow=none;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
@@ -35,7 +35,7 @@
             <mxPoint x="600" y="970" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="p3" value="validation.mjs&#10;validateRequest" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
+        <mxCell id="p3" value="next-validation.mjs&#10;validateRequest" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
           <mxGeometry x="736" y="52" width="198" height="54" as="geometry" />
         </mxCell>
         <mxCell id="l5" value="" style="edgeStyle=none;endArrow=none;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
@@ -44,7 +44,7 @@
             <mxPoint x="835" y="970" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="p4" value="search.mjs&#10;search / evaluateGenome" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
+        <mxCell id="p4" value="M / SEARCH&#10;ecoSearch / search" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
           <mxGeometry x="976" y="52" width="198" height="54" as="geometry" />
         </mxCell>
         <mxCell id="l6" value="" style="edgeStyle=none;endArrow=none;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
@@ -53,7 +53,7 @@
             <mxPoint x="1075" y="970" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="p5" value="eco.mjs&#10;forecast / advance" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
+        <mxCell id="p5" value="ECO&#10;validGenome / advance" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E8F0F7;strokeColor=#526A7D;fontSize=14;dashed=0;" vertex="1" parent="1">
           <mxGeometry x="1231" y="52" width="198" height="54" as="geometry" />
         </mxCell>
         <mxCell id="l7" value="" style="edgeStyle=none;endArrow=none;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
@@ -62,7 +62,7 @@
             <mxPoint x="1330" y="970" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l8" value="node cli.mjs &lt;path&gt;" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l8" value="node next-cli.mjs &lt;path&gt;" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="115" y="145" as="sourcePoint" />
             <mxPoint x="360" y="145" as="targetPoint" />
@@ -80,7 +80,7 @@
             <mxPoint x="835" y="225" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l11" value="validGenome / validate" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l11" value="validGenome (гены)" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="835" y="265" as="sourcePoint" />
             <mxPoint x="1330" y="265" as="targetPoint" />
@@ -101,22 +101,22 @@
         <mxCell id="alt" value="opt [запрос допустим]" style="whiteSpace=wrap;html=0;fillColor=none;strokeColor=#91A5B4;align=left;verticalAlign=top;fontSize=12;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
           <mxGeometry x="35" y="365" width="1425" height="555" as="geometry" />
         </mxCell>
-        <mxCell id="loop1" value="opt [первый GA; тот же контракт runSearch на следующих этапах]" style="whiteSpace=wrap;html=0;fillColor=none;strokeColor=#91A5B4;align=left;verticalAlign=top;fontSize=12;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+        <mxCell id="loop1" value="opt [первый GA; тот же контракт на следующих этапах]" style="whiteSpace=wrap;html=0;fillColor=none;strokeColor=#91A5B4;align=left;verticalAlign=top;fontSize=12;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
           <mxGeometry x="555" y="390" width="885" height="230" as="geometry" />
         </mxCell>
-        <mxCell id="l14" value="search(request)" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l14" value="ecoSearch(e, params)" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="600" y="430" as="sourcePoint" />
             <mxPoint x="1075" y="430" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l15" value="forecast (10 суток) / кандидат" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l15" value="validGenome / контекст" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1075" y="465" as="sourcePoint" />
             <mxPoint x="1330" y="465" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l16" value="балансы; F вычисляется в search" style="edgeStyle=none;endArrow=block;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l16" value="допустимость; S_GA в SEARCH" style="edgeStyle=none;endArrow=block;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1330" y="500" as="sourcePoint" />
             <mxPoint x="1075" y="500" as="targetPoint" />
@@ -128,13 +128,13 @@
             <mxPoint x="600" y="535" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l18" value="evaluateGenome (контроль кандидатов)" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l18" value="checkRun: проверка трассы" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="600" y="570" as="sourcePoint" />
             <mxPoint x="1075" y="570" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l19" value="F, прогноз; runner проверяет О1–О9" style="edgeStyle=none;endArrow=block;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l19" value="критерий и ограничения проверены" style="edgeStyle=none;endArrow=block;html=0;dashed=1;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1075" y="605" as="sourcePoint" />
             <mxPoint x="600" y="605" as="targetPoint" />
@@ -143,7 +143,7 @@
         <mxCell id="opt" value="opt [chain; есть потомок и возможны дальнейшие этапы]" style="whiteSpace=wrap;html=0;fillColor=none;strokeColor=#91A5B4;align=left;verticalAlign=top;fontSize=12;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
           <mxGeometry x="555" y="635" width="885" height="230" as="geometry" />
         </mxCell>
-        <mxCell id="l20" value="advance (выращивание до свежей партии)" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l20" value="ecoCommit → ecoPlant → advance" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="600" y="675" as="sourcePoint" />
             <mxPoint x="1330" y="675" as="targetPoint" />
@@ -155,7 +155,7 @@
             <mxPoint x="600" y="710" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l22" value="runSearch(SA): search + контроль" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l22" value="ecoSearch(SA) + проверка" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="600" y="750" as="sourcePoint" />
             <mxPoint x="1075" y="750" as="targetPoint" />
@@ -167,7 +167,7 @@
             <mxPoint x="600" y="785" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="l24" value="при улучшении: runSearch(GA)" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
+        <mxCell id="l24" value="если потомок: ecoCommit → GA" style="edgeStyle=none;endArrow=block;html=0;dashed=0;strokeColor=#526A7D;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="600" y="825" as="sourcePoint" />
             <mxPoint x="1075" y="825" as="targetPoint" />

@@ -1,29 +1,22 @@
 digraph G {
-graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="UML · Классы предметной области и интерфейс поиска", labelloc=t, splines=polyline, dpi=150];
-node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
-edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
-ctx [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«datatype» Context</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">island: IslandState<BR/>lines: Map‹ID, Line›</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-island [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«datatype» IslandState</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">id, day, stage<BR/>water, blight, animals[2]<BR/>plants[], ledger[], window[]</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-line [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«datatype» Line</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">id, name (optional)<BR/>genome: Genome<BR/>generation, parentIds (metadata)</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-genome [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«datatype» Genome</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">water, yield, nutrition<BR/>growth, seeds, drought, size</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-plant [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«datatype» Plant</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">id, lineId, cell<BR/>progress60, stress</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-batch [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«datatype» HarvestBatch</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">plantId, day, remaining</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-api [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E4F1E8" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«interface» Search<BR/>(функциональный контракт)</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">search(request): SearchResult</TD></TR></TABLE>>, shape=plain, fillcolor="#E4F1E8"];
-ga [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«module function» genetic</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">родители, предпочтения<BR/>RNG, budget, record</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-sa [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«module function» annealing</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">линия, strength<BR/>RNG, budget, record</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-result [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E8F0F7" COLOR="#526A7D"><TR><TD ALIGN="CENTER" CELLPADDING="9">«datatype» SearchResult</TD></TR><HR/><TR><TD ALIGN="CENTER" CELLPADDING="9">runId, status, best<BR/>offspring?, nfe, trace</TD></TR></TABLE>>, shape=plain, fillcolor="#E8F0F7"];
-ctx -> island [label="1 — 1", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
-ctx -> line [label="1 — 0..*", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
-line -> genome [label="1 — 1", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
-island -> plant [label="1 — 0..6", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
-island -> batch [label="1 — 0..6", style=solid, arrowhead=none, arrowtail=diamond, dir=both];
-plant -> line [label="0..* — 1 / lineId", style=solid, arrowhead=none, arrowtail=none, dir=forward];
-batch -> plant [label="0..1 — 1 / plantId", style=solid, arrowhead=none, arrowtail=none, dir=forward];
-api -> ctx [label="использует", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
-api -> result [label="возвращает", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
-api -> ga [label="делегирует", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
-api -> sa [label="делегирует", style=dashed, arrowhead=vee, arrowtail=none, dir=forward];
-{rank=same; ga; sa; result;}
-{rank=same; island; line;}
-{rank=same; plant; batch; genome;}
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="UML · Логические типы и интерфейс поиска",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+state [label="«datatype» IslandState\n──────────────\nday, water, animals, window\nlines[], plants[], runs[]",shape=box,fillcolor="#e8f0f7"];
+line [label="«datatype» Line\n──────────────\nid, name, g, count, parents[]",shape=box,fillcolor="#e8f0f7"];
+plant [label="«datatype» Plant\n──────────────\ncell, line, progress, stress\nbatch, batchDay",shape=box,fillcolor="#e8f0f7"];
+genome [label="«datatype» Genome\n──────────────\nwater, yield, nutrition, growth\nseeds, drought, size",shape=box,fillcolor="#e8f0f7"];
+search [label="«interface» Search\n──────────────\nsearch(request): SearchResult",shape=box,fillcolor="#e4f1e8"];
+ga [label="«function» genetic\nродители, цель, budget",shape=box,fillcolor="#e8f0f7"];
+sa [label="«function» annealing\nисходный генотип, strength",shape=box,fillcolor="#e8f0f7"];
+res [label="«datatype» SearchResult\n──────────────\nrunId, status, best, offspring\nnfe, trace",shape=box,fillcolor="#e8f0f7"];
+state -> line [label="1 : 1..*",dir=both,arrowtail=diamond,arrowhead=none];
+state -> plant [label="1 : 0..6",dir=both,arrowtail=diamond,arrowhead=none];
+line -> genome [label="1 : 1",dir=both,arrowtail=diamond,arrowhead=none];
+plant -> line [label="0..* : 1 / line",style=solid];
+search -> ga [label="делегирует",style=dashed,arrowhead=vee];
+search -> sa [label="делегирует",style=dashed,arrowhead=vee];
+search -> res [label="возвращает",style=dashed,arrowhead=vee];
+search -> state [label="использует",style=dashed,arrowhead=vee];
+{rank=same; state; search;}
 }
