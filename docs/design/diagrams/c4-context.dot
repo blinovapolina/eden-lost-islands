@@ -1,18 +1,17 @@
 digraph G {
-graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="C4 · Контекст системы EDEN", labelloc=t, splines=polyline, dpi=150];
-node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
-edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
-student [label="Студент / игрок\n[Person]\nИзучает методы, восстанавливает сад", shape=box, fillcolor="#E4F1E8"];
-teacher [label="Преподаватель / аналитик\n[Person]\nГотовит сценарий, анализирует результат", shape=box, fillcolor="#E4F1E8"];
-admin [label="Администратор проекта\n[Person]\nПубликует и сопровождает", shape=box, fillcolor="#E4F1E8"];
-eden [label="EDEN: Lost Islands\n[Software System]\nРешатель и обучающий игровой режим", shape=box, fillcolor="#E8F0F7"];
-fs [label="Файловая система пользователя\n[External System]\nВходные JSON, отчёты", shape=box, fillcolor="#F0F2F4"];
-browser [label="Среда браузера\n[External System]\nЛокальное хранилище, целевой клиент", shape=box, fillcolor="#F0F2F4"];
-student -> eden [label="Команды CLI; игровой UI (цель)", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-teacher -> eden [label="JSON, CLI / результаты", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-admin -> eden [label="Развёртывание файлов; CLI", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-eden -> fs [label="Чтение файла / stdout JSON", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-eden -> browser [label="Storage API (целевое подключение)", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
-{rank=same; student; teacher; admin;}
-{rank=same; fs; browser;}
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="C4 · Контекст EDEN",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+player [label="Игрок [Person]\nУправляет садом",shape=box,fillcolor="#e4f1e8"];
+teacher [label="Преподаватель / аналитик [Person]\nПроверяет расчёт",shape=box,fillcolor="#e4f1e8"];
+admin [label="Сопровождающий [Person]\nПубликует и проверяет",shape=box,fillcolor="#e4f1e8"];
+eden [label="EDEN: Lost Islands [Software System]\nИгровой интерфейс и решатель",shape=box,fillcolor="#e8f0f7"];
+files [label="Файловая система [External]\nJSON, CSV, исходники",shape=cylinder,fillcolor="#f0f2f4"];
+browser [label="Браузерное хранилище [External]\nlocalStorage",shape=cylinder,fillcolor="#f0f2f4"];
+player -> eden [label="Действия / экран",style=solid];
+teacher -> eden [label="CLI / JSON",style=solid];
+admin -> eden [label="Сборка / тесты",style=solid];
+eden -> files [label="FS / stdout",style=solid];
+eden -> browser [label="Storage API",style=solid];
+{rank=same; player; teacher; admin;} {rank=same; files; browser;}
 }

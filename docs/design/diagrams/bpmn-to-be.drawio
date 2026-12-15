@@ -149,7 +149,7 @@
         <mxCell id="result" value="Выдать JSON&lt;br&gt;в stdout, код 0" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
           <mxGeometry as="geometry" x="1466" y="120" width="190" height="80" />
         </mxCell>
-        <mxCell id="output" value="Генотип, F, проверки,&lt;br&gt;статус и трасса" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;shape=note;size=16;fillColor=#ffffff;" vertex="1" parent="lane1">
+        <mxCell id="output" value="Генотип, критерий,&lt;br&gt;проверки и трасса" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;shape=note;size=16;fillColor=#ffffff;" vertex="1" parent="lane1">
           <mxGeometry as="geometry" x="1726" y="120" width="190" height="80" />
         </mxCell>
         <mxCell id="error" value="Вывести ошибку&lt;br&gt;в stderr, код 2" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
@@ -188,7 +188,7 @@
         <mxCell id="label5" value="Конец" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="1831.2" y="232.0" width="59.6" height="24.0" />
         </mxCell>
-        <mxCell id="label6" value="Общая оценка кандидатов: 10 природных переходов на копии состояния; до 64 NFE на один поиск." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="label6" value="Раздельные критерии GA и SA; до 64 NFE на один поиск." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="580.1600000000001" y="606.375" width="979.68" height="25.25" />
         </mxCell>
         <mxCell id="label7" value="Корректный результат без нового сорта — код 0 и соответствующий статус, а не ошибка." style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=17;" vertex="1" parent="1">

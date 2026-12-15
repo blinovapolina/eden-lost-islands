@@ -130,10 +130,10 @@
         <mxCell id="valid" value="×" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rhombus;fillColor=#fff9e9;fontSize=30;fontStyle=1;" vertex="1" parent="lane1">
           <mxGeometry as="geometry" x="641" y="94" width="70" height="70" />
         </mxCell>
-        <mxCell id="forecast" value="Рассчитать прогноз&lt;br&gt;на 10 суток" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
+        <mxCell id="forecast" value="Рассчитать признак&lt;br&gt;и продукцию" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
           <mxGeometry as="geometry" x="766" y="89" width="190" height="80" />
         </mxCell>
-        <mxCell id="fitness" value="Вычислить F и&lt;br&gt;проверить балансы" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
+        <mxCell id="fitness" value="Вычислить S_GA&lt;br&gt;или S_SA" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
           <mxGeometry as="geometry" x="1016" y="89" width="190" height="80" />
         </mxCell>
         <mxCell id="compare" value="Сравнить&lt;br&gt;допустимые&lt;br&gt;варианты" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
@@ -145,7 +145,7 @@
         <mxCell id="fix" value="Исправить&lt;br&gt;генотип" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane1">
           <mxGeometry as="geometry" x="586" y="250" width="180" height="76" />
         </mxCell>
-        <mxCell id="table" value="Таблица прогнозов&lt;br&gt;и значений F" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;shape=note;size=16;fillColor=#ffffff;" vertex="1" parent="lane1">
+        <mxCell id="table" value="Таблица генов&lt;br&gt;и оценок S" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;shape=note;size=16;fillColor=#ffffff;" vertex="1" parent="lane1">
           <mxGeometry as="geometry" x="1016" y="250" width="190" height="76" />
         </mxCell>
         <mxCell id="record" value="Зафиксировать&lt;br&gt;лучший из&lt;br&gt;рассмотренных" style="html=1;whiteSpace=wrap;fontFamily=DejaVu Sans;fontSize=17;fontColor=#172c3c;strokeColor=#344d5e;strokeWidth=2;fillColor=#f7fafb;rounded=1;arcSize=15;" vertex="1" parent="lane0">

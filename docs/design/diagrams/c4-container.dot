@@ -1,16 +1,18 @@
 digraph G {
-graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="C4 · Контейнеры EDEN", labelloc=t, splines=polyline, dpi=150];
-node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
-edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
-u [label="Студент / преподаватель\n[Person]", shape=box, fillcolor="#E4F1E8"];
-cli [label="Вычислительное приложение\n[Container: Node.js / ES modules]\nCLI, проверка, методы, модель", shape=box, fillcolor="#E8F0F7"];
-game [label="Игровой клиент\n[Container: браузер / JavaScript]\nЦелевой интерфейс и адаптер", shape=box, fillcolor="#FFF1D9"];
-file [label="Файлы запроса и результата\n[External: JSON]", shape=cylinder, fillcolor="#F0F2F4"];
-local [label="Локальное сохранение\n[External: Storage API]\nЦелевой браузерный маршрут", shape=cylinder, fillcolor="#F0F2F4"];
-subgraph cluster_0 { label="EDEN: два процесса; общее ядро ES-модулей в исходниках"; color="#91A5B4"; style="rounded"; cli; game; }
-u -> cli [label="Запуск node / аргумент пути", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-u -> game [label="Действия / экран (цель)", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
-cli -> file [label="fs.readFileSync / stdout → файл", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-game -> local [label="getItem / setItem (цель)", style=dashed, arrowhead=normal, arrowtail=none, dir=forward];
-{rank=same; file; local;}
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="C4 · Контейнеры EDEN",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+u [label="Игрок / аналитик [Person]",shape=box,fillcolor="#e4f1e8"];
+game [label="Игра [Container]\nБраузер: JS, Canvas, HTML/CSS\nВстроенные ECO, SEARCH, M",shape=box,fillcolor="#e8f0f7"];
+cli [label="Решатель [Container]\nNode.js / ESM\nВыделенные ECO, SEARCH, M",shape=box,fillcolor="#e8f0f7"];
+storage [label="Сохранение [Data store]\nlocalStorage / JSON",shape=cylinder,fillcolor="#f0f2f4"];
+fs [label="Файлы [External]\nJSON, CSV, журнал",shape=cylinder,fillcolor="#f0f2f4"];
+repo [label="Исходники и тесты [Files]\nСверка математических блоков",shape=folder,fillcolor="#f0f2f4"];
+u -> game [label="События / экран",style=solid];
+u -> cli [label="node / путь к JSON",style=solid];
+game -> storage [label="getItem / setItem",style=solid];
+cli -> fs [label="FS / stdout",style=solid];
+repo -> game [label="HTML / исходники",style=dashed,arrowhead=vee];
+repo -> cli [label="ESM / проверка",style=dashed,arrowhead=vee];
+subgraph cluster_0 {label="EDEN — два независимых процесса";color="#91a5b4";game;cli;} {rank=same; game;cli;} {rank=same; storage;fs;}
 }

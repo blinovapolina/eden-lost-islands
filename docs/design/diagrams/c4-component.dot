@@ -1,21 +1,27 @@
 digraph G {
-graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.60", fontname="DejaVu Sans", fontsize=18, label="C4 · Компоненты вычислительного контейнера", labelloc=t, splines=polyline, dpi=150];
-node [fontname="DejaVu Sans", fontsize=12, color="#526A7D", penwidth=1.2, margin="0.20,0.12", style="filled"];
-edge [fontname="DejaVu Sans", fontsize=10, color="#526A7D", fontcolor="#243C50", arrowsize=.75];
-file [label="Входной файл JSON\n[External]", shape=note, fillcolor="#F0F2F4"];
-cli [label="Ввод / вывод\n[Component: cli.mjs]\nЧтение, JSON.parse, stdout / stderr", shape=box, fillcolor="#E8F0F7"];
-runner [label="Оркестратор и верификация\n[Component: runner.mjs]\nsolve, runSearch, chain", shape=box, fillcolor="#E8F0F7"];
-valid [label="Валидация\n[Component: validation.mjs]\nvalidateRequest, validateContext", shape=box, fillcolor="#E8F0F7"];
-search [label="Методы оптимизации\n[Component: search.mjs]\nsearch, genetic, annealing, evaluateGenome", shape=box, fillcolor="#E8F0F7"];
-eco [label="Модель экосистемы\n[Component: eco.mjs]\nvalidGenome, validate, advance, forecast", shape=box, fillcolor="#E8F0F7"];
-out [label="Результат / диагностика\n[External: stdout / stderr]", shape=note, fillcolor="#F0F2F4"];
-subgraph cluster_0 { label="Вычислительное приложение (реализовано)"; color="#91A5B4"; style="rounded"; cli; runner; valid; search; eco; }
-file -> cli [label="Файл UTF-8 / node:fs", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-cli -> runner [label="solve(input) / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-runner -> valid [label="validateRequest(x) / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-runner -> search [label="search, evaluateGenome / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-runner -> eco [label="advance, validate / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-valid -> eco [label="validGenome, validate / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-search -> eco [label="forecast, validGenome / JS", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
-cli -> out [label="JSON / сообщение, exit 0 или 2", style=solid, arrowhead=normal, arrowtail=none, dir=forward];
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="C4 · Компоненты решателя",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+file [label="JSON [External]",shape=note,fillcolor="#f0f2f4"];
+cli [label="CLI [Component]\nnext-cli.mjs",shape=box,fillcolor="#e8f0f7"];
+runner [label="Оркестратор [Component]\nnext-runner.mjs",shape=box,fillcolor="#e8f0f7"];
+valid [label="Валидация [Component]\nnext-validation.mjs",shape=box,fillcolor="#e8f0f7"];
+checks [label="Контроль [Component]\nnext-checks.mjs",shape=box,fillcolor="#e8f0f7"];
+M [label="M [Component]\nadapter.mjs",shape=box,fillcolor="#e8f0f7"];
+S [label="SEARCH [Component]\nsearch.mjs / GA, SA",shape=box,fillcolor="#e8f0f7"];
+E [label="ECO [Component]\neco.mjs",shape=box,fillcolor="#e8f0f7"];
+out [label="JSON / stderr [External]",shape=note,fillcolor="#f0f2f4"];
+file -> cli [label="FS / UTF-8",style=solid];
+cli -> runner [label="solve(input)",style=solid];
+runner -> valid [label="validateRequest",style=solid];
+runner -> M [label="ecoSearch / ecoStep",style=solid];
+runner -> checks [label="checkRun",style=solid];
+valid -> E [label="validGenome",style=solid];
+valid -> M [label="ecoNew",style=solid];
+checks -> S [label="оценка / ограничения",style=solid];
+M -> S [label="search",style=solid];
+M -> E [label="advance",style=solid];
+S -> E [label="validGenome",style=solid];
+cli -> out [label="stdout / stderr",style=solid];
+subgraph cluster_0 {label="Node.js — вызовы JS";color="#91a5b4";cli;runner;valid;checks;M;S;E;} 
 }
