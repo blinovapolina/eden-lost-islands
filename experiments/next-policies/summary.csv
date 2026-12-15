@@ -1,0 +1,11 @@
+set,mode,runs,wins,meanDaysAmongWins,meanNfe,meanActions,meanSearches
+pilot,starter,40,0,,0,7,0
+pilot,ga-only,40,0,,192,18.95,3
+pilot,sa-only,40,40,11,192,19,3
+pilot,hybrid,40,40,10,192,17,3
+pilot,random-research,40,9,10,192,16.375,3
+holdout,starter,40,0,,0,7,0
+holdout,ga-only,40,0,,192,18.825,3
+holdout,sa-only,40,40,11,192,19,3
+holdout,hybrid,40,39,10,192,17,3
+holdout,random-research,40,6,10,192,15.8,3

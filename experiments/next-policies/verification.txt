@@ -1,0 +1,20 @@
+Prototype: 400 policy runs
+┌─────────┬───────────┬───────────────────┬──────┬──────┬───────────────────┬─────────┬─────────────┬──────────────┐
+│ (index) │ set       │ mode              │ runs │ wins │ meanDaysAmongWins │ meanNfe │ meanActions │ meanSearches │
+├─────────┼───────────┼───────────────────┼──────┼──────┼───────────────────┼─────────┼─────────────┼──────────────┤
+│ 0       │ 'pilot'   │ 'starter'         │ 40   │ 0    │ null              │ 0       │ 7           │ 0            │
+│ 1       │ 'pilot'   │ 'ga-only'         │ 40   │ 0    │ null              │ 192     │ 18.95       │ 3            │
+│ 2       │ 'pilot'   │ 'sa-only'         │ 40   │ 40   │ 11                │ 192     │ 19          │ 3            │
+│ 3       │ 'pilot'   │ 'hybrid'          │ 40   │ 40   │ 10                │ 192     │ 17          │ 3            │
+│ 4       │ 'pilot'   │ 'random-research' │ 40   │ 9    │ 10                │ 192     │ 16.375      │ 3            │
+│ 5       │ 'holdout' │ 'starter'         │ 40   │ 0    │ null              │ 0       │ 7           │ 0            │
+│ 6       │ 'holdout' │ 'ga-only'         │ 40   │ 0    │ null              │ 192     │ 18.825      │ 3            │
+│ 7       │ 'holdout' │ 'sa-only'         │ 40   │ 40   │ 11                │ 192     │ 19          │ 3            │
+│ 8       │ 'holdout' │ 'hybrid'          │ 40   │ 39   │ 10                │ 192     │ 17          │ 3            │
+│ 9       │ 'holdout' │ 'random-research' │ 40   │ 6    │ 10                │ 192     │ 15.8        │ 3            │
+└─────────┴───────────┴───────────────────┴──────┴──────┴───────────────────┴─────────┴─────────────┴──────────────┘
+experiments/next-policies/runs.csv: OK
+experiments/next-policies/summary.csv: OK
+experiments/next-policies/sample-traces.json: OK
+
+Node: v22.16.0
