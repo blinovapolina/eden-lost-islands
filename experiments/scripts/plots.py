@@ -1,4 +1,4 @@
-"""Plot the EDEN Next prototype results; optional Matplotlib dependency."""
+"""Plot the EDEN optimization results; optional Matplotlib dependency."""
 from pathlib import Path
 import subprocess, json, csv
 R=Path(__file__).resolve().parents[2]
