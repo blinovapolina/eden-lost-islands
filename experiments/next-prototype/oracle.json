@@ -1,0 +1,102 @@
+[
+  {
+    "case": "ga-water",
+    "parents": [
+      {
+        "water": 2,
+        "yield": 1,
+        "nutrition": 1,
+        "growth": 2,
+        "seeds": 3,
+        "drought": 0,
+        "size": 1
+      },
+      {
+        "water": 1,
+        "yield": 1,
+        "nutrition": 1,
+        "growth": 2,
+        "seeds": 2,
+        "drought": 2,
+        "size": 1
+      }
+    ],
+    "goal": "water",
+    "strength": null,
+    "plan": {
+      "baseline": 4,
+      "ceiling": 5,
+      "target": 5
+    },
+    "domainSize": 141,
+    "exactOffspringMax": 1,
+    "optimalCount": 53,
+    "example": {
+      "water": 1,
+      "yield": 1,
+      "nutrition": 1,
+      "growth": 2,
+      "seeds": 2,
+      "drought": 0,
+      "size": 1
+    }
+  },
+  {
+    "case": "sa-nectar-soft",
+    "parents": [
+      {
+        "water": 2,
+        "yield": 1,
+        "nutrition": 1,
+        "growth": 2,
+        "seeds": 3,
+        "drought": 0,
+        "size": 1
+      }
+    ],
+    "goal": "nectar",
+    "strength": "soft",
+    "plan": null,
+    "domainSize": 58,
+    "exactOffspringMax": 0.7499999999999999,
+    "optimalCount": 4,
+    "example": {
+      "water": 1,
+      "yield": 1,
+      "nutrition": 1,
+      "growth": 2,
+      "seeds": 3,
+      "drought": 0,
+      "size": 1
+    }
+  },
+  {
+    "case": "sa-nectar-strong",
+    "parents": [
+      {
+        "water": 2,
+        "yield": 1,
+        "nutrition": 1,
+        "growth": 2,
+        "seeds": 3,
+        "drought": 0,
+        "size": 1
+      }
+    ],
+    "goal": "nectar",
+    "strength": "strong",
+    "plan": null,
+    "domainSize": 216,
+    "exactOffspringMax": 1,
+    "optimalCount": 2,
+    "example": {
+      "water": 1,
+      "yield": 1,
+      "nutrition": 1,
+      "growth": 3,
+      "seeds": 4,
+      "drought": 0,
+      "size": 1
+    }
+  }
+]
