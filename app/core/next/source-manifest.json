@@ -1,0 +1,12 @@
+{
+  "source_archive": "EDEN_Polina (2).zip",
+  "archive_sha256": "6e6907d77ec3fe7299eae9a823ee8c6de0ccfd5abae7dc94130b718c9a343584",
+  "source_game_sha256": "dc47d81a2933fedac91398c5916f50d0d9ad9e52e04814c37edd61369df9d055",
+  "standalone_html_sha256": "7952c414b503df96d3e91a0b693c9753037816b91cd04730e780f176a72e1069",
+  "base_commit": "868fb42e262f9bff010924cb52d443a4beea476c",
+  "blocks_normalized_lf_sha256": {
+    "eco": "dc037f35a5a49db2c1d4f9bcbe8d7995626753b1cd71b3bb4894bbb0fe78b604",
+    "search": "13ff764ad31027a42bf8dcd2ecb58f899ab2b3ba914f28299722a5a9e688b192",
+    "adapter": "c3bf966e2709bcf0e9e7733b3537c078b4369837f3759f1a3067fb83891f521e"
+  }
+}
