@@ -1,0 +1,70 @@
+{
+  "method": "sa",
+  "seed": 41,
+  "state": {
+    "day": 1,
+    "cursor": 1,
+    "water": 22,
+    "animals": [
+      0,
+      0
+    ],
+    "lines": [
+      {
+        "id": 0,
+        "name": "Златолист",
+        "g": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "count": 2
+      },
+      {
+        "id": 1,
+        "name": "Медоцвет",
+        "g": [
+          2,
+          1,
+          1,
+          2,
+          3,
+          0,
+          1
+        ],
+        "count": 2
+      },
+      {
+        "id": 2,
+        "name": "Серебряный мох",
+        "g": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "count": 2
+      }
+    ],
+    "plants": [
+      {
+        "cell": 13,
+        "line": 1,
+        "progress": 360,
+        "stress": 0,
+        "batch": 3
+      }
+    ]
+  },
+  "plant": 13,
+  "goal": "nectar",
+  "strength": "strong",
+  "budget": 64
+}

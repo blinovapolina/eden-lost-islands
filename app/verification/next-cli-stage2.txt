@@ -1,0 +1,301 @@
+EDEN Next stage 2 — verification
+v22.16.0
+$ node --test app/tests/*.test.mjs
+TAP version 13
+# Subtest: Known numerical answer: single nectar plant, F=0.44, water=10
+ok 1 - Known numerical answer: single nectar plant, F=0.44, water=10
+  ---
+  duration_ms: 7.252299
+  type: 'test'
+  ...
+# Subtest: GA and SA: verified outputs, all evaluated genotypes feasible, no mutation
+ok 2 - GA and SA: verified outputs, all evaluated genotypes feasible, no mutation
+  ---
+  duration_ms: 128.81554
+  type: 'test'
+  ...
+# Subtest: Chain: GA offspring grows, SA uses its batch, second GA inherits SA line
+ok 3 - Chain: GA offspring grows, SA uses its batch, second GA inherits SA line
+  ---
+  duration_ms: 56.50744
+  type: 'test'
+  ...
+# Subtest: Input validation: invalid genes, range, budget, seed, parents, preference, context and fresh batch
+ok 4 - Input validation: invalid genes, range, budget, seed, parents, preference, context and fresh batch
+  ---
+  duration_ms: 8.644317
+  type: 'test'
+  ...
+# Subtest: CLI: real process exit 0, JSON result with criterion and five required indicators
+ok 5 - CLI: real process exit 0, JSON result with criterion and five required indicators
+  ---
+  duration_ms: 506.071376
+  type: 'test'
+  ...
+# Subtest: CLI: invalid input and malformed JSON return exit 2 with readable error
+ok 6 - CLI: invalid input and malformed JSON return exit 2 with readable error
+  ---
+  duration_ms: 155.879738
+  type: 'test'
+  ...
+# Subtest: T1: exhaustive bounds and no uniform 8+8
+ok 7 - T1: exhaustive bounds and no uniform 8+8
+  ---
+  duration_ms: 99.981048
+  type: 'test'
+  ...
+# Subtest: T4: deterministic recovery, drought windows, water accounting and zero tools
+ok 8 - T4: deterministic recovery, drought windows, water accounting and zero tools
+  ---
+  duration_ms: 10.609616
+  type: 'test'
+  ...
+# Subtest: T4: cap overflow delays restoration until next window and achievement sticks
+ok 9 - T4: cap overflow delays restoration until next window and achievement sticks
+  ---
+  duration_ms: 1.522277
+  type: 'test'
+  ...
+# Subtest: T4: scarce water, priority, death, distinct birth and migration
+ok 10 - T4: scarce water, priority, death, distinct birth and migration
+  ---
+  duration_ms: 1.618666
+  type: 'test'
+  ...
+# Subtest: T3: forecast replacement never edits source plant, ledger or RNG
+ok 11 - T3: forecast replacement never edits source plant, ledger or RNG
+  ---
+  duration_ms: 2.405309
+  type: 'test'
+  ...
+# Subtest: T3/T6: idempotency, stale revisions, one batch and atomic failure
+ok 12 - T3/T6: idempotency, stale revisions, one batch and atomic failure
+  ---
+  duration_ms: 6.942197
+  type: 'test'
+  ...
+# Subtest: T6: legacy preview, exclusive write, Unicode, cloak, clues and protected old key
+ok 13 - T6: legacy preview, exclusive write, Unicode, cloak, clues and protected old key
+  ---
+  duration_ms: 21.481181
+  type: 'test'
+  ...
+# Subtest: T1: each gene has a measurable effect in a controlled pair
+ok 14 - T1: each gene has a measurable effect in a controlled pair
+  ---
+  duration_ms: 0.739084
+  type: 'test'
+  ...
+# Subtest: Next CLI: hand-computable GA water target, exact score 1
+ok 15 - Next CLI: hand-computable GA water target, exact score 1
+  ---
+  duration_ms: 67.756482
+  type: 'test'
+  ...
+# Subtest: Next CLI: hand-computable SA optimum, score 1
+ok 16 - Next CLI: hand-computable SA optimum, score 1
+  ---
+  duration_ms: 41.479581
+  type: 'test'
+  ...
+# Subtest: Next CLI: real GA/SA processes, criterion, variables, checks, time, iterations
+ok 17 - Next CLI: real GA/SA processes, criterion, variables, checks, time, iterations
+  ---
+  duration_ms: 328.016025
+  type: 'test'
+  ...
+# Subtest: Next CLI: chain plants actual GA offspring, consumes fresh batch, uses SA line in GA
+ok 18 - Next CLI: chain plants actual GA offspring, consumes fresh batch, uses SA line in GA
+  ---
+  duration_ms: 377.828301
+  type: 'test'
+  ...
+# Subtest: Next CLI: invalid JSON file input fails with code 2 and field
+ok 19 - Next CLI: invalid JSON file input fails with code 2 and field
+  ---
+  duration_ms: 76.112939
+  type: 'test'
+  ...
+# Subtest: Next CLI: rejects unknown fields, invalid seed/budget, genes, duplicate parents, missing seed stock
+ok 20 - Next CLI: rejects unknown fields, invalid seed/budget, genes, duplicate parents, missing seed stock
+  ---
+  duration_ms: 2.731281
+  type: 'test'
+  ...
+# Subtest: Next CLI: rejects bad plant references, stale or partial batch, and occupied chain cell
+ok 21 - Next CLI: rejects bad plant references, stale or partial batch, and occupied chain cell
+  ---
+  duration_ms: 1.859363
+  type: 'test'
+  ...
+# Subtest: Next CLI: no new variant is not a fabricated offspring, valid result with best_only
+ok 22 - Next CLI: no new variant is not a fabricated offspring, valid result with best_only
+  ---
+  duration_ms: 2.49208
+  type: 'test'
+  ...
+# Subtest: Next CLI: reproducible traces and result, distinct time excluded
+ok 23 - Next CLI: reproducible traces and result, distinct time excluded
+  ---
+  duration_ms: 342.480557
+  type: 'test'
+  ...
+# Subtest: Next: exact finite genotype domain
+ok 24 - Next: exact finite genotype domain
+  ---
+  duration_ms: 31.289869
+  type: 'test'
+  ...
+# Subtest: Next: starting lines, no blight, full-water growth, dry inflow
+ok 25 - Next: starting lines, no blight, full-water growth, dry inflow
+  ---
+  duration_ms: 4.876869
+  type: 'test'
+  ...
+# Subtest: Next: GA search is reproducible and respects offspring constraints
+ok 26 - Next: GA search is reproducible and respects offspring constraints
+  ---
+  duration_ms: 123.644482
+  type: 'test'
+  ...
+# Subtest: Next: SA radius, fresh batch, reproducibility, no mutation during search
+ok 27 - Next: SA radius, fresh batch, reproducibility, no mutation during search
+  ---
+  duration_ms: 138.05994
+  type: 'test'
+  ...
+# Subtest: Next: GA -> plant -> SA -> next GA and seed accounting
+ok 28 - Next: GA -> plant -> SA -> next GA and seed accounting
+  ---
+  duration_ms: 10.777046
+  type: 'test'
+  ...
+# Subtest: Next: initial lines cannot supply both 12 fruit and 12 nectar
+ok 29 - Next: initial lines cannot supply both 12 fruit and 12 nectar
+  ---
+  duration_ms: 0.459692
+  type: 'test'
+  ...
+# Subtest: GA/SA budget, deterministic trace, untouched context and valid genomes
+ok 30 - GA/SA budget, deterministic trace, untouched context and valid genomes
+  ---
+  duration_ms: 727.654658
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1843.499385
+$ node app/src/next-cli.mjs app/data/next-ga.json
+{
+  "status": "ok",
+  "criterion": 1,
+  "variables": {
+    "water": 1,
+    "yield": 1,
+    "nutrition": 1,
+    "growth": 2,
+    "seeds": 3,
+    "drought": 0,
+    "size": 1
+  },
+  "nfe": 64,
+  "iterations": 9,
+  "checks": {
+    "geneRanges": true,
+    "geneBudget": true,
+    "evaluationBudget": true,
+    "criterion": true,
+    "candidateConstraints": true,
+    "parentTrace": true,
+    "offspringTrace": true,
+    "newGenotype": true,
+    "bestTrace": true,
+    "statusConsistent": true,
+    "contextUnchanged": true
+  }
+}
+exit 0
+$ node app/src/next-cli.mjs app/data/next-sa.json
+{
+  "status": "ok",
+  "criterion": 1,
+  "variables": {
+    "water": 1,
+    "yield": 1,
+    "nutrition": 1,
+    "growth": 3,
+    "seeds": 4,
+    "drought": 0,
+    "size": 1
+  },
+  "nfe": 64,
+  "iterations": 63,
+  "checks": {
+    "geneRanges": true,
+    "geneBudget": true,
+    "evaluationBudget": true,
+    "criterion": true,
+    "candidateConstraints": true,
+    "parentTrace": true,
+    "offspringTrace": true,
+    "newGenotype": true,
+    "bestTrace": true,
+    "statusConsistent": true,
+    "annealingTrace": true,
+    "contextUnchanged": true
+  }
+}
+exit 0
+$ node app/src/next-cli.mjs app/data/next-chain.json
+{
+  "status": "completed",
+  "criterion": 0.9166666666666666,
+  "variables": {
+    "water": 1,
+    "yield": 1,
+    "nutrition": 2,
+    "growth": 3,
+    "seeds": 4,
+    "drought": 0,
+    "size": 1
+  },
+  "nfe": 192,
+  "iterations": [
+    {
+      "method": "ga",
+      "iterations": 9,
+      "definition": "generations visited, including generation 0"
+    },
+    {
+      "method": "sa",
+      "iterations": 63,
+      "definition": "neighbor evaluations, excluding initial evaluation"
+    },
+    {
+      "method": "ga",
+      "iterations": 9,
+      "definition": "generations visited, including generation 0"
+    }
+  ],
+  "checks": {
+    "allStageChecks": true,
+    "allCommitChecks": true,
+    "contextUnchanged": true
+  },
+  "stageCriteria": [
+    1,
+    1,
+    0.9166666666666666
+  ],
+  "days": 1
+}
+exit 0
+$ node app/src/next-cli.mjs app/data/next-invalid.json
+Ошибка: state.lines[0].g[0]: ожидается целое число от 1 до 4
+exit 2
