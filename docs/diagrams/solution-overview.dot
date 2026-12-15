@@ -1,41 +1,6 @@
-digraph G {
-graph [rankdir=TB, splines=ortho, bgcolor="white", pad=.25, nodesep=.48, ranksep=.48, fontname="DejaVu Sans", labelloc=t, fontsize=18,label="Схема решения верхнего уровня"];
-node [shape=box,fontname="DejaVu Sans",fontsize=12,color="#222222",margin=".14,.10"];
-edge [color="#222222",fontname="DejaVu Sans",fontsize=11,arrowsize=.75];
-start [shape=oval,label="Начало"];
-in [shape=parallelogram,label="Ввод: снимок, клетка, цель,\nрежим, seed, бюджет, параметры"];
-valid [shape=diamond,label="Вход\nдопустим?"];
-mode [shape=diamond,label="Режим?"];
-ga [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD WIDTH="12" BORDER="1"> </TD><TD>Генетический алгоритм<BR/>Вход: родители, контекст<BR/>Выход: генотип, трасса</TD><TD WIDTH="12" BORDER="1"> </TD></TR></TABLE>>];
-sa [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD WIDTH="12" BORDER="1"> </TD><TD>Имитация отжига<BR/>Вход: зрелая посадка, контекст<BR/>Выход: генотип, трасса</TD><TD WIDTH="12" BORDER="1"> </TD></TR></TABLE>>];
-ga1 [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD WIDTH="12" BORDER="1"> </TD><TD>Генетический алгоритм<BR/>Вход: родители, контекст<BR/>Выход: новая линия</TD><TD WIDTH="12" BORDER="1"> </TD></TR></TABLE>>];
-grow [shape=box,label="Добавить линию, посадить, вырастить\nВыход: ID зрелой посадки со свежей партией"];
-ok [shape=diamond,label="Партия\nполучена?"];
-sa1 [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD WIDTH="12" BORDER="1"> </TD><TD>Имитация отжига<BR/>Вход: ID посадки, контекст<BR/>Выход: адаптированный генотип</TD><TD WIDTH="12" BORDER="1"> </TD></TR></TABLE>>];
-better [shape=diamond,label="Новая линия\nполучена?"];
-ga2 [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7"><TR><TD WIDTH="12" BORDER="1"> </TD><TD>Генетический алгоритм<BR/>Вход: линия SA и другая линия<BR/>Выход: генотип, трасса</TD><TD WIDTH="12" BORDER="1"> </TD></TR></TABLE>>];
-check [shape=box,label="Проверка результата и трассы\nОграничения, NFE, итерации, время"];
-err [shape=parallelogram,label="Вывод причины отказа /\nнеполной цепочки"];
-out [shape=parallelogram,label="Вывод: генотип, F, проверки,\nNFE, итерации, время"];
-end [shape=oval,label="Конец"];
-start->in;
-in->valid;
-valid->mode [xlabel="да"];
-valid->err [xlabel="нет"];
-mode->ga [xlabel="GA"];
-mode->sa [xlabel="SA"];
-mode->ga1 [xlabel="цепочка"];
-ga1->grow;
-grow->ok;
-ok->sa1 [xlabel="да"];
-ok->err [xlabel="нет"];
-sa1->better;
-better->ga2 [xlabel="да"];
-better->err [xlabel="нет"];
-ga->check;
-sa->check;
-ga2->check;
-check->out;
-out->end;
-err->end;
+digraph G { graph [rankdir=TB, bgcolor="white", pad=0.16, nodesep=0.32, ranksep=0.45, fontname="DejaVu Sans", labelloc=t, fontsize=18]; node [fontname="DejaVu Sans", fontsize=12, color="#30453a", penwidth=1.3, style=filled, fillcolor="#f6f7f3", margin="0.16,0.10"]; edge [fontname="DejaVu Sans", fontsize=10, color="#30453a", arrowsize=.7]; label="Декомпозиция решения";
+s [shape=oval,label="Начало"]; i [shape=parallelogram,label="JSON: режим, seed,
+снимок и параметры"]; v [shape=diamond,label="Вход допустим?"]; err [shape=parallelogram,label="Ошибка, код 2"]; m [shape=diamond,label="Режим"];ga [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8efe7"><TR><TD WIDTH="8" BORDER="1" SIDES="R"></TD><TD>Генетический алгоритм<BR/>родители → потомок</TD><TD WIDTH="8" BORDER="1" SIDES="L"></TD></TR></TABLE>>];sa [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8efe7"><TR><TD WIDTH="8" BORDER="1" SIDES="R"></TD><TD>Имитация отжига<BR/>партия → семя</TD><TD WIDTH="8" BORDER="1" SIDES="L"></TD></TR></TABLE>>];eco [shape=plain,label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8efe7"><TR><TD WIDTH="8" BORDER="1" SIDES="R"></TD><TD>Экологический шаг<BR/>посадка → свежая партия</TD><TD WIDTH="8" BORDER="1" SIDES="L"></TD></TR></TABLE>>]; ch [shape=box,label="Цепочка: GA → рост → SA → GA
+или статус остановки"]; o [shape=parallelogram,label="Контроль: генотип, критерий,
+ограничения, время, NFE"]; z [shape=oval,label="Конец"]; s->i->v; v->err [label="нет"]; v->m [label="да"]; m->ga [label="GA"]; m->sa [label="SA"]; m->ch [label="chain"]; ch->eco [style=dashed,label="выращивание"]; eco->o; ga->o; sa->o; ch->o; o->z; err->z;
 }
