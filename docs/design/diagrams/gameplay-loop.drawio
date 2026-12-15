@@ -20,7 +20,7 @@
         <mxCell id="choose" value="Выбрать действие" style="rhombus;whiteSpace=wrap;html=0;fillColor=#fff6de;strokeColor=#997529;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="460" y="345" width="300" height="90" />
         </mxCell>
-        <mxCell id="ga" value="GA: родители, цель, признаки&#10;Предпросмотр и подтверждение" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#e9e5f7;strokeColor=#65549c;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="ga" value="GA: два родителя, цель&#10;Предпросмотр и подтверждение" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#e9e5f7;strokeColor=#65549c;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="45" y="355" width="315" height="100" />
         </mxCell>
         <mxCell id="sa" value="SA: зрелая посадка, партия&#10;Предпросмотр и подтверждение" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#e9e5f7;strokeColor=#65549c;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
@@ -32,13 +32,13 @@
         <mxCell id="tick" value="Природный переход: сутки&#10;Обратная связь" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#eef4fa;strokeColor=#4c6480;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="430" y="585" width="360" height="65" />
         </mxCell>
-        <mxCell id="win" value="О10 выполнено?" style="rhombus;whiteSpace=wrap;html=0;fillColor=#fff6de;strokeColor=#997529;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="win" value="Сад устойчив?" style="rhombus;whiteSpace=wrap;html=0;fillColor=#fff6de;strokeColor=#997529;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="460" y="690" width="300" height="95" />
         </mxCell>
         <mxCell id="fix" value="Скорректировать стратегию&#10;или восстановить ресурсы" style="rounded=1;arcSize=12;whiteSpace=wrap;html=0;fillColor=#fff0e8;strokeColor=#ab6540;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="45" y="690" width="315" height="75" />
         </mxCell>
-        <mxCell id="end" value="Письмо, финал, свободная игра" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;fillColor=#e9f4e9;strokeColor=#477850;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
+        <mxCell id="end" value="Арка, финал, осмотр сада" style="rounded=1;arcSize=50;whiteSpace=wrap;html=0;fillColor=#e9f4e9;strokeColor=#477850;strokeWidth=2;fontColor=#243747;fontSize=17;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="430" y="840" width="360" height="58" />
         </mxCell>
         <mxCell id="e0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#536476;strokeWidth=2;fontSize=14;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="start" target="setup">
