@@ -1,5 +1,4 @@
-# JavaScript ESM runtime: Node.js 22.16.0 (tested).
-# External npm packages: none.
-# External Python packages: none. This is not a pip installation manifest.
-# Standard Node.js modules: node:fs, node:perf_hooks, node:util, node:test,
-# node:assert/strict, node:child_process, node:path, node:os, node:url.
+# JavaScript ESM runtime: Node.js 22.16.0 (tested); 22.14.0 (tested on macOS).
+# No external npm or Python packages required for the CLI or tests.
+# Node standard modules: fs, perf_hooks, util, test, assert/strict, child_process, path, os, url, crypto.
+# This is a runtime specification, not a pip installation manifest.
