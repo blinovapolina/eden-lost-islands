@@ -682,8 +682,12 @@ function ecoLightGrow(s,cell){
  s.lights-=3;p.progress=360;if(p.progress===360)p.lightMatured=true;return true;
 }
 
-return {N,TERRAIN,CELLS,SOURCE,neighbors,pairs,rng,cost,budget,valid,habitats,sheltered,risk,flooding,floodRisk,objective,evaluate,initial,snapshot,commit,undo,place,awaken,repair,cross,insert,applyCross,anneal,applyWind,won,SNAGS,wild,reserve,landscape,blocked,restored,diverse,DAYS,syncGarden,mature,residents,advance,phase,forecast,house,catchLight,GENES,ecoValid,ecoNew,ecoDemand,ecoFood,ecoMorph,ecoStep,ecoSearch,ecoPlant,ecoHarvest,ecoCommit,COST,NAMES,BUDGET,SOURCE_COST,LIMIT,ecoTarget,ecoDry,ecoAdaptGoal,ecoLightGrow};})();
+return {N,TERRAIN,CELLS,SOURCE,neighbors,pairs,rng,cost,budget,valid,habitats,sheltered,risk,flooding,floodRisk,objective,evaluate,initial,snapshot,commit,undo,place,awaken,repair,cross,insert,applyCross,anneal,applyWind,won,SNAGS,wild,reserve,landscape,blocked,restored,diverse,DAYS,syncGarden,mature,residents,advance,phase,forecast,house,catchLight,GENES,ecoValid,ecoNew,ecoDemand,ecoFood,ecoMorph,ecoStep,ecoSearch,ecoPlant,ecoHarvest,ecoCommit,COST,NAMES,BUDGET,SOURCE_COST,LIMIT,ecoTarget,ecoDry,ecoAdaptGoal,ecoLightGrow,ecoSnapshot};})();
 const $=id=>document.getElementById(id), canvas=$('world'),ctx=canvas.getContext('2d');
+import {createBreeding} from '../../../app/core/v3/breeding.mjs';
+import {createBreedingSession} from '../../../app/core/v3/session.mjs';
+/* EDEN v3 factories */
+const B=createBreeding(ECO,SEARCH), V3=createBreedingSession(B);
 const path='../assets/sprites/', images={}, fileNames=['earth','grass','water','stone_ground','moss_ground','rock','ruin','dead_tree','ancient_tree','portal','moss','mushroom','oak','pine','flower','blossom','reed','sprout','icon_drop','icon_seed',...['se','sw','ne','nw'].flatMap(d=>[0,1,2,3].map(n=>`spirit_${d}_${n}`)),...['rabbit','frog','deer','butterfly'].flatMap(d=>[0,1].map(n=>`${d}_${n}`)),...['growth','wind','spark'].flatMap(d=>[0,1,2,3].map(n=>`fx_${d}_${n}`))];
 let s=M.reserve(), tool='moss', hover=-1, zoom=1, pan={x:0,y:0}, drag=null, started=false, sound=true, audio=null, busy=false, anim=null, spirit={i:0,x:0,y:0,dir:'se'}, effects=[], toastTimer, completed=false;
 const tools=[['moss','Мох','moss',1],['mushroom','Грибница','mushroom',2],['tree','Дерево','oak',3],['flower','Цветы','flower',4],['water','Источник','icon_drop',0],['pool','Пруд','water',0],['cross','Ростки','icon_cross',0],['wind','Ветер','icon_wind',0],['shield','Защита','icon_shield',0]];
@@ -887,7 +891,7 @@ function objectAt(i,won){
  else if(type==='s'){
   return {art:s.source?'spring_awake':'spring_dormant',name:s.source?null:'rock',x:p.x,y:p.y};
  }
- else if(type==='a'){if(s.stump&&!won)return null;art=won?null:'tree_dry';fallback=won?'portal':'dead_tree'}
+ else if(type==='a'){art=won?null:'ruin';fallback=won?'portal':'ruin'}
  else if(v===3){
   fallback=i%2?'pine':'oak';
   art=M.neighbors(i).some(j=>s.map[j]===2||s.map[j]===4)?'tree_blossom':'tree_'+fallback;
@@ -983,7 +987,7 @@ function render(t){tick(t);
  drawPlatform();
  for(const i of ordered)drawTerrain(i,t);
  river(t);
- if(s.stump&&!wonNow()){const p=pos(35);diamond(p,'#3d4a5888','#efd18d');ctx.save();ctx.translate(p.x,p.y);ctx.scale(.35,.35);diamond({x:0,y:0},'#ffd672','#fffbc1');ctx.restore()}
+ 
  if(pondRestored&&s.source){
   const p=pos(M.SOURCE);
   ctx.fillStyle='#44bbac85';ctx.beginPath();ctx.ellipse(p.x,p.y+5,38,13,0,0,Math.PI*2);ctx.fill();
@@ -996,7 +1000,7 @@ function render(t){tick(t);
   if(s.locks.includes(i))diamond(p,'#e7c96a25','#f7de8c');
   if(plotPicker?.cells.includes(i))diamond(p,plantAt(i)?'#f8c35f77':'#9bdc7c88',hover===i?'#fffbd2':plantAt(i)?'#ffe18a':'#dcffb4');
   if(i===M.SOURCE&&!s.source&&started)diamond(p,'#ffe28533','#ffed99');
-  if(!plotPicker&&(tool==='clear'&&(M.wild(s,i)||i===35&&!s.stump&&!wonNow())||marked.includes(i)||started&&s.source&&h.frog<0&&tool==='moss'&&banks().includes(i)&&!s.map[i]))
+  if(!plotPicker&&(tool==='clear'&&(M.wild(s,i))||marked.includes(i)||started&&s.source&&h.frog<0&&tool==='moss'&&banks().includes(i)&&!s.map[i]))
    diamond(p,'#ffec8133','#fff0a0');
  }
  const pickStroke=allowed?'#fff3a0':'#b55d45';
@@ -1096,7 +1100,8 @@ function render(t){tick(t);
 }
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
 function ping(kind='growth'){if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(kind==='wind'?330:523,audio.currentTime);osc.frequency.exponentialRampToValueAtTime(kind==='wind'?560:784,audio.currentTime+.19);gain.gain.setValueAtTime(.055,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.32);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.35)}catch{}}
-const SAVE_KEY='eden-eco-one-island-dev08-3';
+const SAVE_KEY='eden-eco-one-island-v3-r1';
+const LEGACY_SAVE_KEY='eden-eco-one-island-dev08-3';
 
 const species=[
  {id:'frog',name:'Лягушка',rule:'Посади мох сбоку от родника или пруда.',log:'Поселилась во мху у пробуждённого источника.'},
@@ -1152,11 +1157,25 @@ function welcomeAnimals(arrivals,homes){
 function updateJournal(habitats){for(const id of ecoSpecies){if(habitats[id]>=0&&!book[id]?.seen){book[id]={seen:true,recorded:true,clue:true,note:'',photo:'',events:[],rounds:0};toast(id==='rabbit'?'Кролики вернулись!':'Бабочки вернулись!')}}$('pond').hidden=true;}
 function currentGoal(h){const e=s.eco;if(e.finished)return ['Хранительница найдена','Остров твой. Продолжай исследовать природу.'];if(e.restored)return ['Арка открыта','Подойди к порталу на краю острова.'];if(!s.cleared.length)return ['Освободи землю','Возьми лопату и убери сухое дерево.'];if(!s.source)return ['Верни воду','Выбери «Источник» и нажми на родник.'];if(!s.stream)return ['Открой русло','Нажми на затор в ручье.'];if(!e.plants.length)return ['Посади семя','Открой семена, выбери сорт и свободную землю.'];if(e.last?.stress)return ['Растения хотят пить','Проверь урожай и воду в карточке растения. У берега больше влаги.'];if(e.last?.dry&&(e.food[0]<12||e.food[1]<12))return ['Засуха изменила сад','Проверь урожай растений. Какие сорта выдерживают нехватку воды?'];if(e.plants.length===6&&(e.food[0]<12||e.food[1]<12))return ['Грядки заняты','Все грядки заняты, а еды мало. Какие свойства помогут получать больше корма с того же места?'];if(e.food[0]<12||e.food[1]<12)return ['Накорми обитателей','Плодами кормятся кролики, нектаром — бабочки. Вырасти разные сорта или соедини ростки.'];return ['Сохрани равновесие',`Природа должна жить сама пять дней подряд · ${e.stable}/5.`]}
 function plan(){const e=s.eco;modal(`<section class="atlas"><small>ДНЕВНИК ХРАНИТЕЛЬНИЦЫ</small><h2>Жизнь острова</h2><div class="pages"><article><h3>Вода и растения</h3><p>Вода: ${e.water}/24</p><p>Посадки: ${e.plants.length}/6</p><p>${e.stable}/5 спокойных дней</p><p>${e.last?`Последний день: приток ${e.last.inflow}, расход ${e.last.used}`:'Первый природный день ещё впереди.'}</p></article><article><h3>Животные</h3><p>Кролики ${e.animals[0]} · плоды за день ${e.food[0]}</p><p>Бабочки ${e.animals[1]} · нектар за день ${e.food[1]}</p><p>Каждому обитателю нужно 4 порции за сутки. При 4, 8 и 12 порциях остров может прокормить 1, 2 и 3 особей; за сутки численность меняется не более чем на одну. Несъеденный корм не переносится на завтра. Для восстановления нужны три кролика и три бабочки, здоровые растения, вода и пять зачётных суток.</p></article></div><div class="actions">${cancel()}</div></section>`);bind('cancel',close);}
-function isAllowed(i){if(!s.eco)return false;const p=plantAt(i);if(tool==='clear')return M.wild(s,i)||!!p;if(tool==='water')return !s.source?i===14:s.stream?!!p:i===22;if(tool==='moss')return s.stream&&freeCells().includes(i)&&s.eco.plants.length<6&&s.eco.lines.some(l=>l.id===selectedLine&&l.count>0);if(tool==='mushroom')return !!p?.batch;if(tool==='wind')return !!p?.batch;if(tool==='hand'||tool==='tree')return true;return false}
-function action(i){if(!started||busy||!$('modal').hidden||photoTarget)return;marked=[];focus11=-1;if(i===35||i===0){if(s.eco.restored){moveTo(i,victory);return}if(i===0&&s.stream){crossDialog();return}toast('Арка оживёт, когда сад сможет жить самостоятельно.');return}if(plantAt(i)&&!['water','wind','mushroom'].includes(tool)){plantDialog(i);return}if(tool==='hand'||tool==='tree'){const p=plantAt(i);if(p){plantDialog(i);return}if(M.CELLS.includes(i))moveTo(i,()=>say8(M.wild(s,i)?'Сухостой. Здесь нужно расчистить землю.':banks().includes(i)?'У берега больше воды.':'Свободная земля.'));return}if(tool==="moss"&&greenAt(i)){toast("На траве сажать нельзя. Выбери свободную землю.");return}if(!isAllowed(i)){if(plantAt(i)){plantDialog(i);return}toast(tool==='moss'&&s.eco.plants.length>=6?'Все шесть активных грядок заняты.':tool==='wind'?'Выбери взрослое растение со свежими семенами.':tool==='mushroom'?'Здесь пока нет семян для сбора.':'Выбери подходящий участок.');return}if(tool==='wind'){windDialog(i);return}const mode=tool;moveTo(i,()=>{const e=s.eco;if(mode==='clear'){if(M.wild(s,i)){s.cleared.push(i);toast('Земля освобождена.')}}else if(mode==='water'){if(!s.source){s.source=true;page('water');toast('Родник пробудился.')}else if(!s.stream){s.stream=true;tool='hand';toast('Ручей течёт! Открой семена.')}else{const total=Object.values(e.manual).reduce((a,b)=>a+b,0);if(total>=2||e.manual[i]||e.water<1){toast('Запас для ручного полива на сегодня исчерпан.');return}e.manual[i]=Math.min(2,e.water);toast('Вода зарезервирована на ближайшие сутки.')}}else if(mode==='moss'){if(M.ecoPlant(e,selectedLine,i)){Object.assign(plantAt(i),{visualDay:e.day,visualStart:dayElapsed});if(!e.lines.find(l=>l.id===selectedLine)?.count||e.plants.length>=6)tool='hand';toast('Посажено: '+e.lines.find(l=>l.id===selectedLine).name);e.stable=0;e.window=[];page('plant')}}else if(mode==='mushroom'){if(M.ecoHarvest(e,i))toast('Семена добавлены в коллекцию.')}effects.push({i,t:performance.now(),kind:'growth'});ping()})}
-function traitCard(g){const f=M.ecoFood(g);return `<div class="eco-traits"><span title="Вода: столько порций нужно за сутки для полной продуктивности.">💧 ${M.ecoDemand(g)}</span><span title="Плоды: корм для кроликов за сутки при полной воде.">🍒 ${f[0]}</span><span title="Нектар: корм для бабочек за сутки при полной воде.">✿ ${f[1]}</span><span title="Засухоустойчивость: помогает компенсировать нехватку влаги в сухие дни, если получена хотя бы одна порция воды.">☀ ${g[5]}/3</span><span title="Скорость роста: наследуемый уровень 1–4, не прогресс. При полной норме воды хватает суток. При нехватке воды высокий уровень ускоряет рост.">🌱 ${g[3]}/4</span></div><div class="traitKey" style="font:600 12px/1.4 system-ui;color:#53462f;margin:5px auto;text-align:center">💧 Расход воды · 🍒 Плоды · ✿ Нектар · ☀ Стойкость к засухе · 🌱 Скорость роста</div>`}
+function isAllowed(i){if(!s.eco)return false;const p=plantAt(i);if(tool==='clear')return M.wild(s,i)||!!p;if(tool==='water')return !s.source?i===14:s.stream?!!p:i===22;if(tool==='moss')return s.stream&&freeCells().includes(i)&&s.eco.plants.length<6&&s.eco.lines.some(l=>l.id===selectedLine&&l.count>0);if(tool==='mushroom')return !!V3.freshPlant(s.eco,i);if(tool==='hand'||tool==='tree')return true;return false}
+function action(i){if(!started||busy||!$('modal').hidden||photoTarget)return;marked=[];focus11=-1;if(i===35||i===0){if(s.eco.restored){moveTo(i,victory);return}if(i===0&&s.stream){crossDialog();return}toast('Арка оживёт, когда сад сможет жить самостоятельно.');return}if(plantAt(i)&&!['water','mushroom'].includes(tool)){plantDialog(i);return}if(tool==='hand'||tool==='tree'){const p=plantAt(i);if(p){plantDialog(i);return}if(M.CELLS.includes(i))moveTo(i,()=>say8(M.wild(s,i)?'Сухостой. Здесь нужно расчистить землю.':banks().includes(i)?'У берега больше воды.':'Свободная земля.'));return}if(tool==="moss"&&greenAt(i)){toast("На траве сажать нельзя. Выбери свободную землю.");return}if(!isAllowed(i)){if(plantAt(i)&&tool!=='mushroom'){plantDialog(i);return}toast(tool==='moss'&&s.eco.plants.length>=6?'Все шесть активных грядок заняты.':tool==='mushroom'?'Здесь пока нет семян для сбора.':'Выбери подходящий участок.');return}const mode=tool;moveTo(i,()=>{const e=s.eco;if(mode==='clear'){if(M.wild(s,i)){s.cleared.push(i);e.clearedToday=true;toast('Земля освобождена.')}}else if(mode==='water'){if(!s.source){s.source=true;page('water');toast('Родник пробудился.')}else if(!s.stream){s.stream=true;tool='hand';toast('Ручей течёт! Открой семена.')}else{const total=Object.values(e.manual).reduce((a,b)=>a+b,0);if(total>=2||e.manual[i]||e.water<1){toast('Запас для ручного полива на сегодня исчерпан.');return}e.manual[i]=Math.min(2,e.water);toast('Вода зарезервирована на ближайшие сутки.')}}else if(mode==='moss'){if(M.ecoPlant(e,selectedLine,i)){Object.assign(plantAt(i),{visualDay:e.day,visualStart:dayElapsed});if(!e.lines.find(l=>l.id===selectedLine)?.count||e.plants.length>=6)tool='hand';toast('Посажено: '+e.lines.find(l=>l.id===selectedLine).name);e.stable=0;e.window=[];page('plant')}}else if(mode==='mushroom'){if(gatherSeeds(i))toast('Семена добавлены в коллекцию.')}effects.push({i,t:performance.now(),kind:'growth'});ping()})}
+const temp=value=>Number(value.toFixed(5)).toLocaleString('ru');
+function traitCard(line){
+ const t=B.traits(line);
+ return `<div class="breed-stats"><span>Вода <b>${t.water}</b></span><span>Плоды <b>${t.food[0]}</b></span><span>Нектар <b>${t.food[1]}</b></span>
+ <span title="Плоды и нектар при одной порции воды">Засуха <b>${t.dry.join(' / ')}</b></span><span>Поколение <b>${line.generation}</b></span><span>Температура <b>${temp(t.temperature)}</b></span>
+ <span>Охлаждение <b>×${temp(t.cooling)}</b></span><span>Рост / семена <b>${line.g[3]} / ${line.g[4]}</b></span><span title="Вероятность предложить изменение одного гена. Оно может быть отклонено.">Шанс мутации <b>${Math.round(t.mutationProbability*100)}%</b></span></div>`;
+}
+function gatherSeeds(cell){
+ const result=V3.harvest(s.eco,s.seed,cell);
+ if(!result)return null;
+ s.eco=result.state;
+ page('wind');
+ save();
+ return result;
+}
 const displayLines=e=>[...e.lines].sort((a,b)=>Number(!!b.parents.length)-Number(!!a.parents.length)||(a.parents.length&&b.parents.length?b.id-a.id:0));
-function seedDialog(){const e=s.eco;modal(`<section class="atlas"><small>КОЛЛЕКЦИЯ СЕМЯН</small><h2>Выбери, что посадить</h2><p>Плоды кормят кроликов, нектар — бабочек. У воды растения получают больше влаги.</p><p class="eco-space-note">Грядки: ${e.plants.length}/6. ${e.plants.length===6?'Сад заполнен. Собери семена и освободи грядку, если хочешь посадить другой сорт.':'Место ограничено: старайся получать больше корма с каждой грядки.'}</p><div class="eco-cards">${displayLines(e).map(l=>`<button class="eco-card" data-line="${l.id}" ${l.count?'':'disabled'}><img src="${images[['','moss','mushroom','oak','flower'][M.ecoMorph(l.g)]].src}" alt=""><b>${safeText(l.name)}</b>${l.parents.length?'<small class="eco-discovered">Твой сорт</small>':''}<small>Семян: ${l.count}</small>${traitCard(l.g)}</button>`).join('')}</div><div class="actions">${!seedTotal()&&!e.plants.length?'<button id="reserveSeeds">Найти запас семян</button>':''}${cancel()}</div></section>`);document.querySelectorAll('[data-line]').forEach(b=>b.onclick=()=>{selectedLine=+b.dataset.line;tool='moss';close();refresh();toast('Выбери свободный участок.');});bind('cancel',close);if($('reserveSeeds'))bind('reserveSeeds',()=>{e.lines[0].count=2;e.lines[1].count=3;save();seedDialog()})}
+function seedDialog(){const e=s.eco;modal(`<section class="atlas"><small>КОЛЛЕКЦИЯ СЕМЯН</small><h2>Выбери, что посадить</h2><p>Плоды кормят кроликов, нектар — бабочек. У воды растения получают больше влаги. Показатель «Засуха» — плоды и нектар при одной порции воды.</p><p class="eco-space-note">Грядки: ${e.plants.length}/6. ${e.plants.length===6?'Сад заполнен. Собери семена и освободи грядку, если хочешь посадить другой сорт.':'Место ограничено: старайся получать больше корма с каждой грядки.'}</p><div class="eco-cards">${displayLines(e).map(l=>`<button class="eco-card" data-line="${l.id}" ${l.count?'':'disabled'}><img src="${images[['','moss','mushroom','oak','flower'][M.ecoMorph(l.g)]].src}" alt=""><b>${safeText(l.name)}</b>${l.parents.length?'<small class="eco-discovered">Твой сорт</small>':''}<small>Семян: ${l.count}</small>${traitCard(l)}</button>`).join('')}</div><div class="actions">${!seedTotal()&&!e.plants.length?'<button id="reserveSeeds">Найти запас семян</button>':''}${cancel()}</div></section>`);document.querySelectorAll('[data-line]').forEach(b=>b.onclick=()=>{selectedLine=+b.dataset.line;tool='moss';close();refresh();toast('Выбери свободный участок.');});bind('cancel',close);if($('reserveSeeds'))bind('reserveSeeds',()=>{e.lines[0].count=2;e.lines[1].count=3;save();seedDialog()})}
 function weatherInfo(p,g){
  const bank=nearWater(p.cell),need=M.ecoDemand(g);
  return '<div class="weatherPair">'+[false,true].map(dry=>{
@@ -1170,9 +1189,9 @@ function soilInfo(p,g){
  const note=v==null?'Вода распределится при смене суток.':p.h>=need?(v<need?'Засухоустойчивость покрыла нехватку воды.':'Воды достаточно для полного роста.'):'Для полного роста не хватило '+(need-p.h)+' ед. воды.';
  return `<div class="soilInfo"><div><small>ПОЧВА · ${bank?'У ВОДЫ':'ВДАЛИ ОТ ВОДЫ'}</small><b>${status}</b></div><div><small>НУЖНО В СУТКИ</small><b>💧 ${need} ед.</b></div><div><small>ПОЛУЧЕНО ЗА СУТКИ</small><b>${v==null?'—':v+' из '+need}</b></div><span>${note}${reserved?' На следующий день выделено до '+Math.min(need,reserved)+' ед. воды.':''}</span></div>`
 }
-function plantDialog(i){const p=plantAt(i),l=lineFor(p);modal(`<section class="atlas"><small>КАРТОЧКА РАСТЕНИЯ</small><h2>${safeText(l.name)}</h2>${traitCard(l.g)}${soilInfo(p,l.g)}${weatherInfo(p,l.g)}<p class="plantProgress">Созревание ${Math.round(p.progress/3.6)}% · ${p.stress?'Растение увядает':p.progress===360?'Взрослое растение':'Растёт'}</p><p>${p.progress===360&&!p.lightMatured&&p.h!==undefined?`Урожай за последний день: плоды ${M.ecoFood(l.g,p.h)[0]}, нектар ${M.ecoFood(l.g,p.h)[1]}.`:p.progress===360?'Первый урожай появится в следующий природный день.':'Плоды и нектар появятся после созревания.'}</p><p>Семян для сбора: ${p.batch||0}</p><p>Размер ${l.g[6]} · питательность ${l.g[2]} · семян за сутки ${l.g[4]}</p><div class="actions">${p.progress<360?`<button id="sunGrow" ${s.lights<3?'disabled':''} title="Мгновенно довести зрелость до 100%">✦ Ускорить рост · 3 света</button>`:''}${p.batch?'<button id="gather">Собрать семена</button><button id="adapt">Ветер перемен</button>':''}${tool==='clear'?'<p class="uprootNote">Растение исчезнет вместе с несобранными семенами.</p><button id="uproot">Убрать растение</button>':''}${cancel()}</div></section>`);bind('cancel',close);
+function plantDialog(i){const p=plantAt(i),l=lineFor(p);modal(`<section class="atlas"><small>КАРТОЧКА РАСТЕНИЯ</small><h2>${safeText(l.name)}</h2>${traitCard(l)}${soilInfo(p,l.g)}${weatherInfo(p,l.g)}<p class="plantProgress">Созревание ${Math.round(p.progress/3.6)}% · ${p.stress?'Растение увядает':p.progress===360?'Взрослое растение':'Растёт'}</p><p>${p.progress===360&&!p.lightMatured&&p.h!==undefined?`Урожай за последний день: плоды ${M.ecoFood(l.g,p.h)[0]}, нектар ${M.ecoFood(l.g,p.h)[1]}.`:p.progress===360?'Первый урожай появится в следующий природный день.':'Плоды и нектар появятся после созревания.'}</p><p>Семян для сбора: ${p.batch||0}</p><p>Размер ${l.g[6]} · питательность ${l.g[2]} · семян за сутки ${l.g[4]}</p><div class="actions">${p.progress<360?`<button id="sunGrow" ${s.lights<3?'disabled':''} title="Мгновенно довести зрелость до 100%">✦ Ускорить рост · 3 света</button>`:''}${V3.freshPlant(s.eco,i)?'<button id="gather">Собрать семена</button><button id="adapt">Ветер перемен</button>':''}${tool==='clear'?'<p class="uprootNote">Растение исчезнет вместе с несобранными семенами.</p><button id="uproot">Убрать растение</button>':''}${cancel()}</div></section>`);bind('cancel',close);
  if($('uproot'))bind('uproot',()=>{const e=s.eco;e.plants=e.plants.filter(x=>x.cell!==i);delete e.manual[i];e.clearedToday=true;e.stable=0;e.window=[];close();refresh();toast('Растение убрано. Семена не собраны.')});
- if(p.progress<360)bind('sunGrow',()=>{if(M.ecoLightGrow(s,i)){refresh();ping();plantDialog(i);toast('Солнечный дар: рост ускорен.')}});if(p.batch){bind('gather',()=>{M.ecoHarvest(s.eco,i);refresh();plantDialog(i)});bind('adapt',()=>windDialog(i))}}
+ if(p.progress<360)bind('sunGrow',()=>{if(M.ecoLightGrow(s,i)){refresh();ping();plantDialog(i);toast('Солнечный дар: рост ускорен.')}});if(V3.freshPlant(s.eco,i)){bind('gather',()=>{gatherSeeds(i);refresh();plantDialog(i)});bind('adapt',()=>windDialog(i))}}
 const introStory=[
  'Когда вода ушла, остров затих.',
  'Хранительница исчезла. От неё остался дневник.',
@@ -1192,10 +1211,10 @@ function showHelp(step=0){
  ['light','Ускорь созревание','Нажми ☀ 3 над растением, чтобы сразу получить взрослое растение. При полной норме воды растение созревает за сутки. Сажай на земле без травы.']],
  ['Левая панель · ориентиры',
  ['journal','Загляни в дневник','Дневник хранит сведения о сортах и обитателях. Под панелью слева показана текущая задача. Если нужны ещё идеи, нажми на Хранителя у края острова.'],
- ['map','Посмотри сверху','Карта помогает найти нужную клетку среди деревьев. Выбери её, чтобы поставить отметку. Кнопки справа приближают остров, отдаляют его и возвращают исходный вид.']],
+ ['map','Посмотри сверху','Вид сверху показывает все 36 клеток. Без инструмента карта ставит отметку, с выбранным инструментом выполняет действие на клетке. Кнопки справа приближают остров, отдаляют его и возвращают исходный вид.']],
  ['Поле · осмотр и сбор',
- ['plant','Осмотри любое растение','Сними выбранный инструмент повторным нажатием или клавишей Esc. Нажми на любое растение. В его карточке видны зрелость, урожай и доступные семена.'],
- ['ready','Собери семена','Плашка с семечком показывает готовую партию. Нажми на неё или выбери «Сбор» и проведи по грядкам с зажатой кнопкой мыши. Если хочешь применить «Ветер», оставь семена на растении.']],
+ ['plant','Осмотри любое растение','Нажми Esc, чтобы убрать инструмент, или выбери «Осмотр» внизу. Нажми на любое растение. В его карточке видны зрелость, урожай и доступные семена.'],
+ ['ready','Собери семена','Плашка с семечком показывает готовую партию. Нажми на неё или выбери «Сбор» и проведи по грядкам с зажатой кнопкой мыши. При сборе у каждого семени есть шанс изменить один ген.']],
  ['Карточка растения',
  ['soil','Вода и зрелость','Почва показывает результат последнего полива. 💧 — потребность в воде за сутки, 🌱 — скорость роста, ☀ — устойчивость к засухе. Зрелость указана отдельно в процентах. При 100% растение начинает давать урожай.'],
  ['weather','Обычный день и засуха','🍒 — плоды для кроликов, ✿ — нектар для бабочек. В засуху воды меньше. У берега её доступно больше. Засухоустойчивость помогает, если растение получило хотя бы одну единицу воды.']],
@@ -1203,8 +1222,8 @@ function showHelp(step=0){
  ['food','Поддерживай равновесие','Одной особи нужны 4 порции корма. Шкала показывает цель для следующей. Для арки удерживай по три кролика и бабочки пять спокойных дней. Сохрани запас воды и избегай расчистки и ручного полива.'],
  ['clock','Следи за временем','Открой ручей и посади растение, чтобы запустить время. При ×1 сутки длятся 30 секунд. Шкала заполняется до смены дня. «След. день» сразу подведёт итоги суток.']],
  ['Новые сорта',
- ['cross','Ростки · скрещивание','Хочешь больше урожая при меньшем расходе воды? Первым выбери сорт, который хочешь улучшить, вторым — донора нужного признака. Сравни результат. При сохранении уйдёт по семени каждого родителя.'],
- ['wind','Ветер · адаптация','Если в засуху не хватает корма, направь ветер на зрелое растение со свежими семенами. Выбери, что важнее сохранить — плоды или нектар. Изменится потомок, а взрослое растение останется прежним.']]
+ ['cross','Ростки · скрещивание','Выбери два сорта. Сравни доступные сочетания по воде, плодам и нектару. При сохранении спишется по одному семени каждого родителя.'],
+ ['wind','Наследование','«Ветер» показывает, как при сборе семена наследуют свойства. У каждого поколения температура ниже и попытки мутации реже.']]
  ];
  if(!Number.isInteger(step))step=0;
  const [name,...parts]=topics[step],last=step===topics.length-1;
@@ -1212,7 +1231,7 @@ function showHelp(step=0){
  const [x,y,w,h,url]=guideArt[key];
  const z=Math.min(1.62,86/w,77/h);
  const left=Math.max(0,Math.min(100-100/z,x+w/2-50/z)),top=Math.max(0,Math.min(100-100/z,y+h/2-50/z));
- return `<article><div class="practice"><div class="guideFrame" style="width:${100*z}%;left:${-left*z}%;top:${-top*z}%"><img src="${url}" alt="${title}"><button class="tryArea" aria-label="Дальше · ${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button></div></div><h3>${title}</h3><p>${desc}</p></article>`
+ return `<article><div class="practice"><div class="guideFrame" style="width:${100*z}%;left:${-left*z}%;top:${-top*z}%"><img src="${url}" alt="${title}"><button class="tryArea" aria-label="Дальше · ${title}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button></div></div><h3>${key==='wind'?'<span class="family-origin">'+title+'</span>':title}</h3><p>${desc}</p></article>`
  }).join('');
  modal(`<section class="guide9"><button id="cancel" aria-label="Закрыть обучение" title="Закрыть">×</button><nav class="lessonNav">${topics.map(([label],n)=>`<button data-topic="${n}" aria-pressed="${n===step}" title="${label}" aria-label="${label}">${n+1}</button>`).join('')}</nav><h2>${name}</h2><div class="guidePair">${cards}</div><div class="actions"><button id="prev9" ${step?'':'disabled'}>Назад</button><button id="next9">${last?'Готово':'Дальше'}</button></div></section>`);
  const next=()=>last?close():showHelp(step+1);
@@ -1305,17 +1324,11 @@ function folio(tab){
  });
  host.prepend(nav)
 }
-function showJournal(){if(busy||photoTarget)return;const e=s.eco,id=ecoSpecies[Math.max(0,Math.min(1,journalPage))],entry=book[id];modal(`<section class="book"><header class="book-title"><small>ДНЕВНИК ХРАНИТЕЛЬНИЦЫ</small><h2>Жизнь острова</h2></header><div class="book-spread"><article class="book-page book-left"><h3>Мои открытия</h3>${displayLines(e).map(l=>`<p><button class="journal-family-link" data-journal-family="${l.id}">${safeText(l.name)} · ${l.count} семян<small>${familyOrigin(l)} · Открыть родословную →</small>${traitCard(l.g)}</button></p>`).join('')}</article><article class="book-page book-right"><h3>Записи Хранительницы</h3>${[['water','Вода возвращает жизнь, но разные корни хотят пить по-разному.'],['plant','Плоды и нектар нужны разным обитателям.'],['rabbit','Кролики останутся, если им хватает плодов.'],['butterfly','Бабочки возвращаются туда, где есть нектар.'],['dry','Сухие дни покажут, какие растения выносливы.'],['cross','Потомки сохраняют свойства родителей и иногда открывают новые.'],['wind','Ветер меняет будущие семена, не трогая выросший сад.'],['restored','Сад научился жить самостоятельно. Арка открыта.']].filter(x=>e.pages.includes(x[0])).map(x=>`<blockquote>${x[1]}</blockquote>`).join('')||'<p>Пока страницы молчат. Восстанови родник.</p>'}<h3>Наблюдения</h3><button id="animalPrev">Кролики</button><button id="animalNext">Бабочки</button>${entry?.seen?`<textarea id="fieldNote" maxlength="320" placeholder="Личная заметка">${safeText(entry.note||'')}</textarea>${entry.photo?`<img class="field-photo" src="${entry.photo}" alt="Снимок острова">`:''}<button id="photo">Сделать фото</button>`:'<p>Этот обитатель ещё не вернулся.</p>'}</article></div><div class="actions"><button id="bookPlan">План</button>${e.finished?'<button id="letter12">Встреча</button>':''}${cancel()}</div></section>`);bind('cancel',close);bind('bookPlan',plan);document.querySelectorAll('[data-journal-family]').forEach(b=>b.onclick=()=>showFamily(+b.dataset.journalFamily));bind('animalPrev',()=>{journalPage=0;showJournal()});bind('animalNext',()=>{journalPage=1;showJournal()});if($('fieldNote'))$('fieldNote').oninput=ev=>{entry.note=ev.target.value;save()};if($('photo'))bind('photo',()=>{photoTarget=id;close();capture.hidden=false;cancelCapture.hidden=false});if($('letter12'))bind('letter12',letter11)}
+function showJournal(){if(busy||photoTarget)return;const e=s.eco,id=ecoSpecies[Math.max(0,Math.min(1,journalPage))],entry=book[id];modal(`<section class="book"><header class="book-title"><small>ДНЕВНИК ХРАНИТЕЛЬНИЦЫ</small><h2>Жизнь острова</h2></header><div class="book-spread"><article class="book-page book-left"><h3>Мои открытия</h3>${displayLines(e).map(l=>`<p><button class="journal-family-link" data-journal-family="${l.id}">${safeText(l.name)} · ${l.count} семян<small><span class="family-origin">${familyOrigin(l)}</span> · Открыть родословную →</small>${traitCard(l)}</button></p>`).join('')}</article><article class="book-page book-right"><h3>Записи Хранительницы</h3>${[['water','Вода возвращает жизнь, но разные корни хотят пить по-разному.'],['plant','Плоды и нектар нужны разным обитателям.'],['rabbit','Кролики останутся, если им хватает плодов.'],['butterfly','Бабочки возвращаются туда, где есть нектар.'],['dry','Сухие дни покажут, какие растения выносливы.'],['cross','Потомки сохраняют свойства родителей и иногда открывают новые.'],['wind','Ветер меняет будущие семена, не трогая выросший сад.'],['restored','Сад научился жить самостоятельно. Арка открыта.']].filter(x=>e.pages.includes(x[0])).map(x=>`<blockquote>${x[1]}</blockquote>`).join('')||'<p>Пока страницы молчат. Восстанови родник.</p>'}<h3>Наблюдения</h3><button id="animalPrev">Кролики</button><button id="animalNext">Бабочки</button>${entry?.seen?`<textarea id="fieldNote" maxlength="320" placeholder="Личная заметка">${safeText(entry.note||'')}</textarea>${entry.photo?`<img class="field-photo" src="${entry.photo}" alt="Снимок острова">`:''}<button id="photo">Сделать фото</button>`:'<p>Этот обитатель ещё не вернулся.</p>'}</article></div><div class="actions"><button id="bookPlan">План</button>${e.finished?'<button id="letter12">Встреча</button>':''}${cancel()}</div></section>`);bind('cancel',close);bind('bookPlan',plan);document.querySelectorAll('[data-journal-family]').forEach(b=>b.onclick=()=>showFamily(+b.dataset.journalFamily));bind('animalPrev',()=>{journalPage=0;showJournal()});bind('animalNext',()=>{journalPage=1;showJournal()});if($('fieldNote'))$('fieldNote').oninput=ev=>{entry.note=ev.target.value;save()};if($('photo'))bind('photo',()=>{photoTarget=id;close();capture.hidden=false;cancelCapture.hidden=false});if($('letter12'))bind('letter12',letter11)}
 // DEV-06: read-only genealogy. All values are derived from the saved line genomes.
 const familyTraits=[['Потребление воды',0],['Урожайность',1],['Питательность',2],['Скорость роста',3],['Количество семян',4],['Засухоустойчивость',5],['Размер',6]];
 function familyParents(l){return Array.isArray(l?.parents)?l.parents:[]}
-function familyGeneration(l,lines,seen=new Set()){
- if(!l||seen.has(l.id))return null;
- const p=familyParents(l);if(!p.length)return 0;
- const gs=p.map(id=>familyGeneration(lines.get(id),lines,new Set([...seen,l.id])));
- return gs.some(v=>v===null)?null:1+Math.max(...gs);
-}
-function familyOrigin(l){return familyParents(l).length===2?'Скрещивание':familyParents(l).length===1?'Ветер перемен':'Исходный сорт'}
+function familyOrigin(l){return familyParents(l).length===2?'Скрещивание':familyParents(l).length===1?'Наследование':'Исходный сорт'}
 function familyIcon(l){return images[['','moss','mushroom','oak','flower'][M.ecoMorph(l.g)]]?.src||''}
 function showFamily(lineId){
  if(!s.eco||busy||photoTarget)return;
@@ -1324,8 +1337,8 @@ function showFamily(lineId){
  function branch(item,depth,seen){
   if(!item)return '<li><span class="family-missing">Сорт не найден</span></li>';
   if(seen.has(item.id))return '<li><span class="family-missing">Связь недоступна</span></li>';
-  nodes++;const ps=familyParents(item),g=familyGeneration(item,lines),expanded=depth<3&&nodes<30;
-  return `<li><button type="button" class="family-node ${depth===0?'family-current':''}" data-family="${item.id}"><img src="${familyIcon(item)}" alt=""><span><b>${safeText(item.name)}</b><small>${familyOrigin(item)}${g===null?'':` · Поколение ${g}`}</small></span>${depth===0?'<i>Выбран</i>':''}</button>${ps.length?(expanded?`<ul>${ps.map(id=>branch(lines.get(id),depth+1,new Set([...seen,item.id]))).join('')}</ul>`:'<small class="family-more">Нажми на сорт, чтобы раскрыть его предков</small>'):''}</li>`;
+  nodes++;const ps=familyParents(item),g=item.generation,expanded=depth<3&&nodes<30;
+  return `<li><button type="button" class="family-node ${depth===0?'family-current':''}" data-family="${item.id}"><img src="${familyIcon(item)}" alt=""><span><b>${safeText(item.name)}</b><small><span class="family-origin">${familyOrigin(item)}</span>${g===null?'':` · Поколение ${g}`}</small></span>${depth===0?'<i>Выбран</i>':''}</button>${ps.length?(expanded?`<ul>${ps.map(id=>branch(lines.get(id),depth+1,new Set([...seen,item.id]))).join('')}</ul>`:'<small class="family-more">Нажми на сорт, чтобы раскрыть его предков</small>'):''}</li>`;
  }
  const parents=familyParents(l).map(id=>lines.get(id)).filter(Boolean),children=all.filter(x=>familyParents(x).includes(l.id)),foods=M.ecoFood(l.g);
  const rows=[...familyTraits.map(([label,i])=>({label,get:x=>x.g[i]})),{label:'Фактический спрос воды',get:x=>M.ecoDemand(x.g)},{label:'Плоды при полной воде',get:x=>M.ecoFood(x.g)[0]},{label:'Нектар при полной воде',get:x=>M.ecoFood(x.g)[1]}];
@@ -1360,11 +1373,29 @@ function isSavedMap(map){
   Number.isInteger(v)&&v>=0&&v<M.COST.length&&(v===0||M.CELLS.includes(i)));
 }
 function isSavedSession(prev){const e=prev?.eco;return !!e&&Array.isArray(e.lines)&&e.lines.length>0&&e.lines.every(l=>Number.isInteger(l.id)&&typeof l.name==='string'&&M.ecoValid(l.g)&&Number.isInteger(l.count)&&l.count>=0)&&Array.isArray(e.plants)&&e.plants.length<=6&&new Set(e.plants.map(p=>p.cell)).size===e.plants.length&&e.plants.every(p=>M.CELLS.includes(p.cell)&&e.lines.some(l=>l.id===p.line)&&p.progress>=0&&p.progress<=360)&&Array.isArray(prev.map)&&prev.map.length===36&&Array.isArray(prev.cleared)&&Array.isArray(prev.pools)&&Number.isFinite(e.water)&&e.water>=0&&e.water<=24&&Array.isArray(e.animals)&&e.animals.length===2}
+function decodeSave(raw){
+ const prev=JSON.parse(raw);
+ if(!isSavedSession(prev)||!isSavedMap(prev.map)||!Number.isSafeInteger(prev.seed)||prev.seed<0||prev.seed>0xffffffff)return null;
+ const e=V3.migrate(prev.eco);
+ const ids=new Set(e.lines.map(line=>line.id));
+ if(ids.size!==e.lines.length||!e.lines.every(line=>
+  line.id>=0&&Array.isArray(line.parents)&&line.parents.length<=2&&line.parents.every(id=>id<line.id&&ids.has(id))
+ )||!Array.isArray(e.pages)||!e.manual||typeof e.manual!=='object'||Array.isArray(e.manual)||
+ e.plants.some(p=>p.batch!=null&&(!Number.isInteger(p.batch)||p.batch<0||p.batch>e.lines.find(l=>l.id===p.line).g[4]||p.batch>0&&p.batchDay!==e.day)))return null;
+ const {island,lines}=M.ecoSnapshot(e);
+ if(!ECO.validate(island,lines))return null;
+ return {...prev,eco:e};
+}
 function saved(){
- try{
-  const prev=JSON.parse(localStorage.getItem(SAVE_KEY));
-  return isSavedSession(prev)?prev:null;
- }catch{return null}
+ for(const key of [SAVE_KEY,LEGACY_SAVE_KEY]){
+  try{
+   const raw=localStorage.getItem(key);
+   if(!raw)continue;
+   const prev=decodeSave(raw);
+   if(prev)return prev;
+  }catch{}
+ }
+ return null;
 }
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({...s,history:[],keeper:{book,pondRestored,cloak}}));return true}catch{return false}}
 function wonNow(){return s.eco?!!s.eco.restored:M.won(s,book)}
@@ -1401,7 +1432,7 @@ function refresh(){document.body.classList.toggle("bloom",!!s.eco?.restored);if(
  planButton.title='Открыть план острова';
  $('hand').setAttribute('aria-pressed',String(tool==='hand'||tool==='tree'));bind('ecoNextDay',()=>{if(busy||!$('modal').hidden)return;dayElapsed=0;dayStep()});ecoSpecies.forEach((id,i)=>bind('ecoAnimal'+i,()=>{journalPage=i;showJournal()}));$('energy').textContent=seedTotal();$('magic').textContent=e.water;$('plan').textContent=`Жизнь острова · План ›`;$('undo').disabled=true;const [goal,detail]=currentGoal(h);$('goals').innerHTML=`<b>${goal}</b><p>${detail}</p>`;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('selected',b.dataset.tool===tool));const w=document.querySelector('[data-tool="water"]');w.querySelector('span').textContent=s.stream?'Полив':s.source?'Русло':'Источник';w.querySelector('small').textContent=s.stream?'Из запаса':'Открыть';$('hint').textContent=({hand:'Выбери растение или подойди к руинам.',clear:'Убери сухостой или ненужную посадку.',moss:'Посадка: '+(e.lines.find(l=>l.id===selectedLine)?.name||''),mushroom:'Нажми или проведи по грядкам для сбора.',tree:'Нажми на растение, чтобы узнать его свойства.',water:'Разбуди родник, открой русло или полей растение.',wind:'Выбери взрослое растение со свежей партией семян.',cross:'Сад Хранительницы.'})[tool]||'';save()}
 function choose(t){if(busy||photoTarget||!s.eco)return;marked=[];if(t==='wind'){windStart();return}if(t==='cross'){if(!s.stream){toast('Сначала верни воду острову.');return}crossDialog();return}if(t==='moss'){if(!s.stream){toast('Сначала открой русло.');return}seedDialog();return}if(['pool','shield','flower'].includes(t))t='hand';tool=t;refresh()}
-function moveTo(i,fn){busy=true;const p=pos(i),from={x:spirit.x,y:spirit.y};const dx=p.x-from.x,dy=p.y-from.y;spirit.dir=dy>=0?(dx>=0?'se':'sw'):(dx>=0?'ne':'nw');anim={from,to:p,start:performance.now(),duration:Math.min(650,180+Math.hypot(dx,dy)*.7),next:()=>{busy=false;spirit.i=i;fn();refresh()}}}
+function moveTo(i,fn){busy=true;canvas.setAttribute('aria-busy','true');const p=pos(i),from={x:spirit.x,y:spirit.y};const dx=p.x-from.x,dy=p.y-from.y;spirit.dir=dy>=0?(dx>=0?'se':'sw'):(dx>=0?'ne':'nw');anim={from,to:p,start:performance.now(),duration:Math.min(650,180+Math.hypot(dx,dy)*.7),next:()=>{busy=false;spirit.i=i;fn();refresh();canvas.removeAttribute('aria-busy')}}}
 function canvasLayout(){
  const rect=canvas.getBoundingClientRect();
  const k=Math.min(rect.width/W,rect.height/H);
@@ -1419,8 +1450,8 @@ function hit(e){
  const p=coords(e);
  if(!p)return -1;
  if(onRiver(p)&&Math.hypot(p.x-480,p.y-260.4)>20)return p.x<455&&p.y>318?27:22;
- if(tool==='clear')for(const i of [35,...M.SNAGS]){
- const a=pos(i);if((i===35?!s.stump&&!wonNow():M.wild(s,i))&&Math.abs(p.x-a.x)<14&&p.y<a.y+6&&p.y>a.y-53)return i;
+ if(tool==='clear')for(const i of M.SNAGS){
+ const a=pos(i);if(M.wild(s,i)&&Math.abs(p.x-a.x)<14&&p.y<a.y+6&&p.y>a.y-53)return i;
  }
  const epsilon=1e-5;
  let best=-1,dist=Infinity;
@@ -1454,7 +1485,7 @@ let sweep=null;
 const seedTags=new Map();
 function harvestCell(i){
  const plant=plantAt(i),amount=plant?.batch;
- if(!amount||sweep.seen.has(i)||!M.ecoHarvest(s.eco,i))return;
+ if(!amount||sweep.seen.has(i)||!gatherSeeds(i))return;
  sweep.seen.add(i);sweep.total+=amount;
  seedTags.get(i)?.remove();seedTags.delete(i);
  effects.push({i,t:performance.now(),kind:'growth'});
@@ -1544,88 +1575,99 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-parent]'
 function modal(html){$('dialog').innerHTML=html;if(started&&html.includes('class="book"'))folio(0);if(started&&html.includes('class="guide9"'))folio(1);$('modal').hidden=false;arrangeCollection();$('dialog').scrollTop=0;hover=-1}function close(){ $('modal').hidden=true;if(started&&!completed&&wonNow())refresh() }
 const cancel=()=>'<button id="cancel">Назад</button>';const bind=(id,fn)=>$(id).onclick=fn;
 function mini(x){return `<div class="mini">${x.map((v,i)=>`<i style="background:${M.TERRAIN[i]==='w'?'#6ca8b8':M.CELLS.includes(i)?['#b59a74','#9fb96c','#b96c4c','#386d48','#e6a3ac'][v]:'#77796b'}"></i>`).join('')}</div>`}
-const selectionGoals={fruit:'Больше плодов',nectar:'Больше нектара',water:'Меньше воды',growth:'Быстрее рост',drought:'Выше засухоустойчивость',seeds:'Больше семян'};
-function goalField(goal){return `<label class="eco-goal-label">Что улучшить? <select id="ecoGoal"><option value="" ${goal?'':'selected'} disabled>Выбери свойство</option>${Object.entries(selectionGoals).map(([k,v])=>`<option value="${k}" ${goal===k?'selected':''}>${v}</option>`).join('')}</select></label>`}
-function crossDialog(){
- const e=s.eco;let selected=[],goal='';
- function remember(){goal=$('ecoGoal').value}
- function draw(){modal(`<section class="atlas"><small>УТРАЧЕННЫЕ ЗНАНИЯ</small><h2>Сад Хранительницы</h2><p>Сначала выбери сорт для улучшения, затем донора и цель. Росток перенимает до трёх признаков по одной ступени, в пределах лучшего значения родителей.</p><div class="eco-cards">${displayLines(e).map(l=>`<button class="eco-card ${selected.includes(l.id)?'eco-selected':''}" data-parent="${l.id}" aria-pressed="${selected.includes(l.id)}" ${l.count?'':'disabled'}><img src="${images[['','moss','mushroom','oak','flower'][M.ecoMorph(l.g)]].src}" alt=""><b>${safeText(l.name)}</b>${l.parents.length?'<small class="eco-discovered">Твой сорт</small>':''}${selected[0]===l.id?'<small class="eco-parent-role">Основной родитель</small>':selected[1]===l.id?'<small class="eco-parent-role">Донор</small>':''}<small>Семян: ${l.count}</small>${traitCard(l.g)}</button>`).join('')}</div>${goalField(goal)}<div class="actions">${cancel()}<button class="primary" id="combine" ${selected.length!==2||!goal?'disabled':''}>Соединить ростки</button></div></section>`);
- document.querySelectorAll('[data-parent]').forEach(b=>b.onclick=()=>{remember();let id=+b.dataset.parent;selected=selected.includes(id)?selected.filter(x=>x!==id):[...selected.slice(-1),id];draw()});
- $('ecoGoal').onchange=()=>{remember();$('combine').disabled=selected.length!==2||!goal};bind('cancel',close);bind('combine',()=>{remember();try{resultDialog(M.ecoSearch(e,{method:'ga',parents:selected,goal,seed:s.seed>>>0,budget:64}),draw)}catch(err){toast('Не удалось создать сорт: '+err.message)}});
- }draw()
+function breedingCard(line, title, control='') {
+ return `<article class="breed-card">
+ <div class="breed-card-title"><img src="${familyIcon(line)}" alt=""><div><small>${title}</small><h3>${safeText(line.name)}</h3></div></div>
+ ${traitCard(line)}${control}</article>`;
 }
-function windStart(){
- const e=s.eco;const plants=[...e.plants].sort((a,b)=>Number(!!b.batch)-Number(!!a.batch));
- modal(`<section class="atlas"><small>САД ХРАНИТЕЛЬНИЦЫ</small><h2>Ветер перемен</h2><p>Если хороший сорт даёт мало корма или плохо растёт, ветер поможет подобрать более подходящие свойства его будущих семян. Взрослое растение останется прежним.</p><p class="eco-space-note">1. Вырасти растение. 2. Дождись свежих семян. 3. Вместо обычного сбора направь на них ветер.</p>${plants.length?`<div class="eco-cards">${plants.map(p=>{const l=lineFor(p),ready=p.progress===360&&p.batch>0&&p.batchDay===e.day;return `<button class="eco-card" data-wind-source="${p.cell}" ${ready?'':'disabled'}><img src="${images[['','moss','mushroom','oak','flower'][M.ecoMorph(l.g)]].src}" alt=""><b>${safeText(l.name)}</b><small>${ready?'Готово к адаптации · семян '+p.batch:p.progress<360?'Растёт · '+Math.round(p.progress/3.6)+'%':'Нет свежих семян. Дождись следующего дня.'}</small>${traitCard(l.g)}</button>`}).join('')}</div>`:'<p>На острове пока нет растений. Сначала посади семя и дай ему вырасти.</p>'}<div class="actions">${cancel()}</div></section>`);
- bind('cancel',close);document.querySelectorAll('[data-wind-source]').forEach(b=>b.onclick=()=>windDialog(+b.dataset.windSource));
+function crossDialog() {
+ const selected=new Set();
+ const draw=()=>{
+  const readyLines=displayLines(s.eco).filter(line=>line.count>0);
+  modal(`<section class="atlas breed">
+    <small>САД ХРАНИТЕЛЬНИЦЫ</small><h2>Скрещивание</h2>
+    <p>Выбери два разных сорта с доступными семенами. Сравни до трёх сочетаний и оставь одно семя.</p>
+    <p role="status">${readyLines.length<2?'Нужно вырастить и собрать семена ещё одного сорта.':`Выбрано ${selected.size} из 2`}</p>
+    <div class="breed-grid">${readyLines.map(line=>breedingCard(line,`${line.count} сем. в коллекции`,
+     `<button data-breed-parent="${line.id}" aria-pressed="${selected.has(line.id)}" ${selected.size===2&&!selected.has(line.id)?'disabled':''}>${selected.has(line.id)?'Выбран · снять':'Выбрать родителя'}</button>`
+    )).join('')}</div>
+    <div class="actions">${cancel()}<button id="combine" class="primary" ${selected.size===2?'':'disabled'}>Сравнить потомков</button></div>
+  </section>`);
+  document.querySelectorAll('[data-breed-parent]').forEach(button=>button.onclick=()=>{
+   const id=+button.dataset.breedParent;
+   if(selected.has(id))selected.delete(id);else if(selected.size<2)selected.add(id);
+   draw();document.querySelector(`[data-breed-parent="${id}"]`)?.focus();
+  });
+  bind('cancel',close);
+  bind('combine',()=>{
+   try{crossOptions(V3.previewCross(s.eco,s.seed,selected),draw)}
+   catch{toast('Для скрещивания нужны два доступных семени.')}
+  });
+ };
+ draw();
 }
-function windDialog(i){
- const p=plantAt(i);if(!p?.batch){windStart();return}const l=lineFor(p),dry=M.ecoDry(l.g);let goal=M.ecoAdaptGoal(l.g);
- modal(`<section class="atlas"><small>САД ХРАНИТЕЛЬНИЦЫ</small><h2>Ветер перемен</h2><p>${safeText(l.name)} · свежих семян: ${p.batch}. Ветер ищет потомка, способного сохранять корм при нехватке воды.</p>${traitCard(l.g)}<p>При одной порции воды: ${dry.food[0]} плодов, ${dry.food[1]} нектара. Взрослое растение не изменится.</p><label class="eco-goal-label">Что сохранить в засуху? <select id="windGoal"><option value="fruit" ${goal==='fruit'?'selected':''}>Плоды</option><option value="nectar" ${goal==='nectar'?'selected':''}>Нектар</option></select></label><div class="eco-wind-help"><p><b>Мягкий ветер:</b> до 2 шагов изменения генов; прирост плодов до 2, нектара до 2.</p><p><b>Сильный ветер:</b> до 3 шагов изменения генов; прирост плодов до 4, нектара до 2. Возможны компромиссы.</p></div><div class="actions">${cancel()}<button id="soft">Мягкий ветер</button><button id="strong" class="primary">Сильный ветер</button></div></section>`);bind('cancel',windStart);for(const strength of ['soft','strong'])bind(strength,()=>{try{resultDialog(M.ecoSearch(s.eco,{method:'sa',plant:i,goal:$('windGoal').value,strength,seed:s.seed>>>0,budget:64}),()=>windDialog(i))}catch(err){toast('Ветер недоступен: '+err.message)}})
-}
-function resultDialog(run,back=close){
- const e=s.eco;
- const parentIds=run.method==='ga'?run.parents:[plantAt(run.plant)?.line];
- const parents=parentIds.map(id=>e.lines.find(l=>l.id===id)).filter(Boolean);
- if(!run.offspring){
-  modal(`<section class="atlas"><h2>Новый результат не найден</h2><p>${run.method==='ga'?'Не найдено нового допустимого сочетания, отличного от родителей. Попробуй другую пару или цель.':'Ветер не нашёл нового сочетания. Можно выбрать другую цель, силу ветра или растение.'} Семена не потрачены.</p><div class="actions">${cancel()}</div></section>`);
-  bind('cancel',back);
-  return;
- }
- const c=run.offspring;
- const known=e.lines.some(l=>l.g.join()===c.g.join());
- const isGA=run.method==='ga';
- const columns=isGA
-  ?[{role:'Первый родитель',line:parents[0]},{role:'Донор · второй родитель',line:parents[1]},{role:'Итоговый росток',line:c}]
-  :[{role:'Исходное растение',line:parents[0]},{role:'Итоговый росток',line:c}];
- const groups=[
-  {title:'Польза для острова',rows:[
-   {id:'waterNeed',icon:'💧',label:'Вода / день',help:'Потребность в воде за сутки',fn:g=>M.ecoDemand(g),lower:true},
-   {id:'fruitOutput',icon:'🍒',label:'Плоды / день',help:'Плоды за сутки · достаточно воды',fn:g=>M.ecoFood(g)[0]},
-   {id:'nectarOutput',icon:'✿',label:'Нектар / день',help:'Нектар за сутки · достаточно воды',fn:g=>M.ecoFood(g)[1]},
-   {id:'dryFruit',icon:'☀',label:'Плоды · 1 вода',help:'Плоды при одной порции воды в засуху',fn:g=>M.ecoDry(g).food[0]},
-   {id:'dryNectar',icon:'✿',label:'Нектар · 1 вода',help:'Нектар при одной порции воды в засуху',fn:g=>M.ecoDry(g).food[1]}
-  ]},
-  {title:'Наследуемые признаки',rows:[
-   {id:'waterGene',icon:'💧',label:'Ген воды',help:'Потребление воды · ген',fn:g=>g[0],format:v=>`${v}/4`,lower:true},
-   {id:'yield',icon:'🍒',label:'Урожайность',help:'Урожайность',fn:g=>g[1],format:v=>`${v}/4`},
-   {id:'nutrition',icon:'♥',label:'Питательность',help:'Питательная ценность',fn:g=>g[2],format:v=>`${v}/3`},
-   {id:'growth',icon:'🌱',label:'Рост',help:'Скорость роста',fn:g=>g[3],format:v=>`${v}/4`},
-   {id:'seeds',icon:'◉',label:'Семена',help:'Семян при сборе',fn:g=>g[4],format:v=>`${v}/4`},
-   {id:'drought',icon:'☀',label:'Выносливость',help:'Засухоустойчивость',fn:g=>g[5],format:v=>`${v}/3`},
-   {id:'size',icon:'↕',label:'Размер',help:'Размер растения',fn:g=>g[6],format:v=>`${v}/4`,neutral:true}
-  ]}
- ];
- const goalRow=(isGA?{fruit:'fruitOutput',nectar:'nectarOutput',water:'waterNeed',growth:'growth',drought:'drought',seeds:'seeds'}[run.goal]:run.goal==='fruit'?'dryFruit':'dryNectar');
- const cards=columns.map(({role,line},i)=>{
-  const offspring=i===columns.length-1;
-  const rows=groups.map(group=>`<section class="result-trait-group"><h3>${group.title}</h3>${group.rows.map(row=>{
-   const val=row.fn(line.g),base=row.fn(parents[0].g),delta=val-base;
-   const sign=row.lower?-delta:delta;
-   const direction=delta===0?'same':row.neutral?'neutral':sign>0?'up':'down';
-   const symbol=delta===0?'·':row.neutral?(delta>0?'↑':'↓'):sign>0?'↑':'↓';
-   const explanation=delta===0?'Без изменений':row.neutral?'Изменение размера, не оценка пользы':sign>0?'Улучшение этого свойства':'Ухудшение этого свойства';
-   const difference=delta===0?'0':`${delta>0?'+':''}${delta}`;
-   const indicator=offspring?`<span class="result-arrow ${direction}" title="${explanation}: ${base} → ${val}" aria-label="${explanation}, изменение ${difference}">${symbol}</span>`:'';
-   return `<div class="result-trait ${row.id===goalRow?'is-goal':''}" data-trait="${row.id}" title="${row.help}${row.id===goalRow?' · выбранная цель':''}"><span class="result-trait-name"><span class="result-icon" aria-hidden="true">${row.icon}</span><span>${row.label}</span></span><span class="result-trait-value">${row.format?row.format(val):val}${indicator}</span></div>`;
-  }).join('')}</section>`).join('');
-  return `<article class="cross-result-card ${offspring?'is-offspring':''}"><div class="result-card-head"><small>${role}</small><img src="${images[['','moss','mushroom','oak','flower'][M.ecoMorph(line.g)]].src}" alt=""><b>${safeText(line.name||'Новый росток')}</b></div>${rows}</article>`;
- }).join('');
- const change=isGA?M.ecoTarget(c.g,run.goal)-M.ecoTarget(parents[0].g,run.goal):c.f-run.trace[0].f;
- const verdict=change>0?'Цель улучшена относительно исходного сорта.':change===0?'Оценка по выбранной цели не изменилась. Сравни остальные признаки.':'По выбранной цели потомок уступает исходному. Ты всё равно можешь сохранить его для эксперимента.';
- const value=g=>run.goal==='water'?M.ecoDemand(g):M.ecoTarget(g,run.goal);
- const dryChannel=run.goal==='fruit'?0:1;
- const goalText=isGA
-  ?`<b>${safeText(selectionGoals[run.goal]||'Выбранное свойство')}: ${value(parents[0].g)} → ${value(c.g)}</b>.`
-  :`<b>${run.goal==='fruit'?'Плоды':'Нектар'} в засуху: ${M.ecoDry(parents[0].g).food[dryChannel]} → ${M.ecoDry(c.g).food[dryChannel]}</b>. Вода: ${M.ecoDemand(parents[0].g)} → ${M.ecoDemand(c.g)}.`;
- modal(`<section class="atlas cross-result"><small>${known?'ЗНАКОМОЕ СОЧЕТАНИЕ':'НОВОЕ ОТКРЫТИЕ'}</small><h2>${isGA?'Сравни родителей и потомка':'Сравни растение и потомка'}</h2><p>${goalText} <b>${verdict}</b>${isGA&&run.selectionPlan?` <br>Ориентир: ${run.goal==='water'?6-run.selectionPlan.target:run.selectionPlan.target}. Лучший показатель родителей: ${run.goal==='water'?6-run.selectionPlan.ceiling:run.selectionPlan.ceiling}.`: ''}</p><div class="cross-result-cards result-card-grid ${isGA?'three-cards':'two-cards'}">${cards}</div><p class="cross-result-note"><span class="result-arrow up">↑</span> лучше <span class="result-arrow down">↓</span> хуже <span class="result-arrow same">·</span> без изменений. Сравнение с ${isGA?'первым родителем':'исходным растением'}. Размер — нейтральное изменение. Золотая строка — цель.</p><label>Имя сорта <input id="newName" maxlength="32" value="Новый росток ${e.lines.length-2}"></label><p>${isGA?'При сохранении расходуется по одному семени каждого родителя.':'При сохранении используется свежая партия; остальные семена остаются родными.'}</p><div class="actions">${cancel()}<button class="primary" id="keepSeed">Сохранить семя</button></div></section>`);
+function crossOptions(preview,back) {
+ let selected=null;
+ const parents=preview.ids.map(id=>s.eco.lines.find(line=>line.id===id));
+ modal(`<section class="atlas breed">
+  <small>САД ХРАНИТЕЛЬНИЦЫ</small><h2>Выбери потомка</h2>
+  <p>${parents.map(line=>safeText(line.name)).join(' × ')} · ${preview.options.length===1?'доступно одно сочетание':`сочетаний: ${preview.options.length}`}.</p>
+  <details><summary>Свойства родителей</summary><div class="breed-grid">${parents.map((line,i)=>breedingCard(line,`Родитель ${i+1}`)).join('')}</div></details>
+  <div class="breed-grid">${preview.options.map((line,i)=>breedingCard({...line,name:`Росток ${i+1}`},`Вариант ${i+1}`,
+   `<button data-breed-option="${i}" aria-pressed="false">Выбрать росток</button>`)).join('')}</div>
+  <label class="breed-name">Имя сорта <input id="newName" maxlength="32" value="Росток ${s.eco.crosses+1}"></label>
+  <p>При сохранении спишется по одному семени каждого родителя. Отмена сохраняет оба запаса.</p>
+  <div class="actions">${cancel()}<button id="keepSeed" class="primary" disabled>Сохранить семя</button></div>
+ </section>`);
+ document.querySelectorAll('[data-breed-option]').forEach(button=>button.onclick=()=>{
+  selected=+button.dataset.breedOption;
+  document.querySelectorAll('[data-breed-option]').forEach(option=>{
+   const active=option===button;
+   option.setAttribute('aria-pressed',String(active));option.textContent=active?'Росток выбран':'Выбрать росток';
+  });
+  $('keepSeed').disabled=false;
+ });
  bind('cancel',back);
  bind('keepSeed',()=>{
   const name=$('newName').value.trim();
-  if(!name){toast('Дай имя сорту.');return}
-  const l=M.ecoCommit(e,run,name);
-  if(!l){toast('Семя не сохранено.');return}
-  page(isGA?'cross':'wind');selectedLine=l.id;tool='moss';close();refresh();marked=[];toast('Семя сохранено. Выбери свободную грядку.');ping('wind');
+  if(!name){$('newName').focus();toast('Дай имя сорту.');return}
+  try{s.eco=V3.commitCross(s.eco,s.seed,preview,selected,name)}
+  catch{back();toast('Условия изменились. Сравни свежие варианты.');return}
+  page('cross');selectedLine=s.eco.lines.at(-1).id;tool='moss';save();
+  close();refresh();toast('Семя сохранено. Выбери свободную грядку.');ping('wind');
+ });
+}
+function windStart() {
+ const mature=s.eco.plants.filter(plant=>V3.freshPlant(s.eco,plant.cell));
+ modal(`<section class="atlas wind-panel"><h2>Ветер перемен</h2>
+ <p>${mature.length?'Выбери растение со свежими семенами.':'Свежих семян пока нет. Дождись смены суток.'}</p>
+ ${mature.length?`<div class="wind-sources">${mature.map(plant=>{
+  const name=safeText(lineFor(plant).name);
+  return `<button data-wind-source="${plant.cell}" title="${name}"><span>${name}</span><small>${cellName(plant.cell)} · ${plant.batch} сем.</small></button>`;
+ }).join('')}</div>`:''}
+ <details><summary>Как меняются семена</summary><p>Температура определяет шанс попытки мутации. Улучшения принимаются, ухудшения иногда тоже. При наследовании температура снижается, а свойства взрослого растения сохраняются.</p></details>
+ <div class="actions">${cancel()}</div></section>`);
+ bind('cancel',close);document.querySelectorAll('[data-wind-source]').forEach(button=>button.onclick=()=>windDialog(+button.dataset.windSource));
+}
+function windDialog(cell) {
+ const plant=V3.freshPlant(s.eco,cell);
+ if(!plant){windStart();return}
+ const line=lineFor(plant),traits=B.traits(line);
+ modal(`<section class="atlas wind-panel"><h2 title="${safeText(line.name)}">${safeText(line.name)}</h2>
+ <p>Свежих семян: ${plant.batch} · ${traits.goal==='fruit'?'Плодовый сорт':'Нектарный сорт'}</p>
+ ${traitCard(line)}
+ <div class="actions">${cancel()}<button id="windGather" class="primary">Собрать семена</button></div></section>`);
+ bind('cancel',windStart);bind('windGather',()=>{
+  const harvest=gatherSeeds(cell);
+  if(!harvest){windStart();return}
+  modal(`<section class="atlas wind-panel"><h2>Семена собраны</h2>
+    <p>В коллекции +${harvest.total} · Поколение ${line.generation} → ${line.generation+1}</p>
+    <p>Температура <span class="wind-value">${temp(traits.temperature)} → ${temp(traits.temperature*traits.cooling)}</span></p>
+    <table class="wind-results"><thead><tr><th scope="col">Семя</th><th scope="col">Мутация</th><th scope="col" title="Изменение оценки приспособленности">Δ</th><th scope="col" title="Вероятность принятия предложенной мутации">Шанс</th></tr></thead><tbody>
+    ${harvest.traces.map((trace,index)=>`<tr><th scope="row">${index+1}</th><td>${trace.accepted?'Принята':trace.candidate?'Отклонена':trace.offered?'Нет варианта':'Без попытки'}</td><td>${trace.delta==null?'—':trace.delta.toFixed(3)}</td><td>${trace.probability==null?'—':Math.round(trace.probability*100)+'%'}</td></tr>`).join('')}
+    </tbody></table>
+    <div class="actions">${cancel()}<button id="openSeeds" class="primary">Открыть коллекцию</button></div></section>`);
+  bind('cancel',close);bind('openSeeds',seedDialog);
  });
 }
 function victory(){if(s.eco.finished){letter11();return}modal(`<section class="post11"><small>ПРОБУЖДЕНИЕ</small><h2>Остров ожил!</h2><p>Вода течёт, животные вернулись, а сад может жить сам. За аркой слышен знакомый голос.</p><div class="actions"><button id="open11" class="primary">Шагнуть за арку</button><button id="stay">Остаться на острове</button></div></section>`);bind('stay',close);bind('open11',()=>{s.eco.finished=true;s.letter=true;cloak=2;save();letter11()})}
@@ -1641,8 +1683,8 @@ const lessons=[
  
  ['[data-tool="moss"]','Дай саду время','Выбери семя, посади его и дождись созревания. У воды растения получают больше влаги, а взрослые растения дают свежие семена.'],
  
- ['[data-tool="cross"]','Соедини ростки','Выбери два сорта и одно желаемое свойство. Сравни свойства и реши, сохранять ли семя и самостоятельно выбери место посадки.'],
- ['[data-tool="wind"]','Направь ветер','Выбери взрослое растение со свежими семенами. Ветер ищет более приспособленного потомка. Взрослое растение не меняется.'],
+ ['[data-tool="cross"]','Соедини ростки','Выбери два сорта, сравни потомков и оставь один вариант. Затем найди для него свободную грядку.'],
+ ['[data-tool="wind"]','Посмотри, как наследуются признаки','Открой «Ветер» и выбери растение со свежими семенами. После сбора увидишь, предложило ли семя изменение и было ли оно принято.'],
  ['#help','Начни с сухостоя','Выбери «Лопата» внизу и нажми на сухое дерево. Наведи мышь на участок для подсказки. Щипок меняет масштаб, Shift и перетаскивание двигают камеру. Здесь можно повторить инструкцию.']
 ];
 function layoutTour(){
@@ -1691,7 +1733,7 @@ if(document.body){
  }
  },{capture:true,passive:false});
 }
-function start(resume=false){hideFirstLightHelp();const prev=resume?saved():null;if(resume&&!prev){toast('Сохранение недоступно.');return}clearTimeout(victoryTimer);clearInterval(introTimer);introTimer=null;$('cinematic').hidden=true;$('introVideo').pause();if(narrateIntro)window.speechSynthesis.cancel();narrateIntro=false;s=prev?{...prev,history:[]}:{...M.reserve(),eco:M.ecoNew()};loadJournal(prev);if(s.eco.finished)cloak=2;focus11=-1;journalPage=0;marked=[];firefly=null;leaveCamera();selectedLine=s.eco.lines.find(l=>l.count>0)?.id||0;dayElapsed=0;speed=1;started=true;tune();completed=!!s.eco.finished;busy=false;anim=null;effects=[];tool='hand';adviceIndex=0;adviceTime=performance.now()+24000;resetCamera();spirit.i=19;Object.assign(spirit,pos(19));$('menu').hidden=true;$('hud').hidden=false;$('controls').hidden=false;$('camera').hidden=false;coach(-1);close();refresh()}
+function start(resume=false){hideFirstLightHelp();const prev=resume?saved():null;if(resume&&!prev){toast('Сохранение недоступно.');return}clearTimeout(victoryTimer);clearInterval(introTimer);introTimer=null;$('cinematic').hidden=true;$('introVideo').pause();if(narrateIntro)window.speechSynthesis.cancel();narrateIntro=false;s=prev?{...prev,history:[]}:{...M.reserve(),eco:V3.migrate(M.ecoNew())};loadJournal(prev);if(s.eco.finished)cloak=2;focus11=-1;journalPage=0;marked=[];firefly=null;leaveCamera();selectedLine=s.eco.lines.find(l=>l.count>0)?.id||0;dayElapsed=0;speed=1;started=true;tune();completed=!!s.eco.finished;busy=false;anim=null;canvas.removeAttribute('aria-busy');effects=[];tool='hand';adviceIndex=0;adviceTime=performance.now()+24000;resetCamera();spirit.i=19;Object.assign(spirit,pos(19));$('menu').hidden=true;$('hud').hidden=false;$('controls').hidden=false;$('camera').hidden=false;coach(-1);close();refresh()}
 const preferences={music:true,nature:true,sound:true,tips:true};
 try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem('eden-prefs')||'{}')))if(k in preferences&&typeof v==='boolean')preferences[k]=v}catch{}
 sound=preferences.sound;
@@ -1907,7 +1949,7 @@ for(const icon of document.querySelectorAll('.tool img[data-fallback]')){
  icon.addEventListener('error',()=>{icon.src=icon.dataset.fallback},{once:true});
  if(icon.complete&&!icon.naturalWidth)icon.src=icon.dataset.fallback;
 }
-document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>choose(tool===b.dataset.tool&&['moss','flower','tree','mushroom','pool'].includes(tool)?'hand':b.dataset.tool));setupCinematic();if(document.body)document.addEventListener("pointerdown",tune,{capture:true});bind('start',showIntro);bind('menuHelp',showHelp);bind('help',()=>{if(!busy&&!photoTarget)showHelp()});bind('pond',improvePond);bind('capture',captureIsland);$('continue').disabled=!saved();bind('continue',()=>start(true));bind('settings',settings);bind('pause',()=>{if(busy||photoTarget)return;modal(`<h2>Пауза</h2><div class="actions"><button id="resume">Продолжить</button><button id="restart">Начать остров заново</button><button id="soundset">Настройки</button><button id="exit">Главное меню</button></div>`);bind('resume',close);bind('restart',()=>start());bind('soundset',settings);bind('exit',()=>{save();close();started=false;$('game').style?.setProperty('--dusk',0);$('wildlife').hidden=true;$('menu').hidden=false;$('hud').hidden=true;$('controls').hidden=true;$('camera').hidden=true;$('continue').disabled=!saved()})});bind('undo',()=>{if(busy)return;if(M.undo(s)){completed=wonNow();refresh();toast('Последнее действие отменено.')}});bind('journal',index12);bind('clear',()=>choose(tool==='clear'?'hand':'clear'));bind('dress',wardrobe);bind('hand',()=>choose('hand'));bind('houses',()=>{if(!busy&&!photoTarget)workshop()});bind('plan',plan);bind('plus',()=>changeZoom(zoom+.15));bind('minus',()=>changeZoom(zoom-.15));bind('resetCam',resetCamera);window.addEventListener('keydown',e=>{if(plotPicker){if(e.key==='Escape'){e.preventDefault();finishPlot(null)}return;}if(!$('cinematic').hidden){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();start();}return;}if(!started||!$('modal').hidden||busy)return;if(e.key>='1'&&e.key<='9')choose(tools[Number(e.key)-1][0]);if(e.key==='Escape'&&photoTarget){leaveCamera();showJournal();return;}if(e.key==='Escape'){if(tool==='hand')$('pause').click();else choose('hand')};if(e.key.toLowerCase()==='z')$('undo').click()});
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>choose(tool===b.dataset.tool&&['flower','tree','mushroom','pool'].includes(tool)?'hand':b.dataset.tool));setupCinematic();if(document.body)document.addEventListener("pointerdown",tune,{capture:true});bind('start',showIntro);bind('menuHelp',showHelp);bind('help',()=>{if(!busy&&!photoTarget)showHelp()});bind('pond',improvePond);bind('capture',captureIsland);$('continue').disabled=!saved();bind('continue',()=>start(true));bind('settings',settings);bind('pause',()=>{if(busy||photoTarget)return;modal(`<h2>Пауза</h2><div class="actions"><button id="resume">Продолжить</button><button id="restart">Начать остров заново</button><button id="soundset">Настройки</button><button id="exit">Главное меню</button></div>`);bind('resume',close);bind('restart',()=>start());bind('soundset',settings);bind('exit',()=>{save();close();started=false;$('game').style?.setProperty('--dusk',0);$('wildlife').hidden=true;$('menu').hidden=false;$('hud').hidden=true;$('controls').hidden=true;$('camera').hidden=true;$('continue').disabled=!saved()})});bind('undo',()=>{if(busy)return;if(M.undo(s)){completed=wonNow();refresh();toast('Последнее действие отменено.')}});bind('journal',index12);bind('clear',()=>choose(tool==='clear'?'hand':'clear'));bind('dress',wardrobe);bind('hand',()=>choose('hand'));bind('houses',()=>{if(!busy&&!photoTarget)workshop()});bind('plan',plan);bind('plus',()=>changeZoom(zoom+.15));bind('minus',()=>changeZoom(zoom-.15));bind('resetCam',resetCamera);window.addEventListener('keydown',e=>{if(plotPicker){if(e.key==='Escape'){e.preventDefault();finishPlot(null)}return;}if(!$('cinematic').hidden){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();start();}return;}if(!started||!$('modal').hidden||busy)return;if(e.key>='1'&&e.key<='9')choose(tools[Number(e.key)-1][0]);if(e.key==='Escape'&&photoTarget){leaveCamera();showJournal();return;}if(e.key==='Escape'){if(tool==='hand')$('pause').click();else choose('hand')};if(e.key.toLowerCase()==='z')$('undo').click()});
 const clip=$('introVideo');
 const cinematicVideo='assets/125_intro.webm';
 clip.src=cinematicVideo;
@@ -1918,7 +1960,7 @@ Object.assign(spirit,pos(1));requestAnimationFrame(render);
 if(document.body){
  const tip=$('tip4');
  const seeds=$('energy').parentElement;seeds.id='seedStock';seeds.tabIndex=0;seeds.setAttribute('aria-label','Количество семян в запасе');const waterStock=$('magic').parentElement;waterStock.id='waterStock';waterStock.tabIndex=0;waterStock.setAttribute('aria-label','Запас воды острова');$('lightStock').removeAttribute('title');
- const hints={lightStock:LIGHT_HINT,waterStock:WATER_HINT,clear:'Убрать сухостой или освободить занятую грядку. Сорт сохраняется в дневнике.',pool:'Дополнительный водоём за 3 ветки. Можно выкопать до трёх.',shield:'Бесплатная защита от магии и расчистки. Повторный клик снимает щит.',journal:'Открытия, родословные сортов, наблюдения и фотографии.',plan:'Проверь корм, воду, грядки и равновесие.',cross:'Создай новый сорт из двух родительских семян.',wind:'Адаптируй свежие семена зрелого растения; взрослый сад не меняется.',pond:'Одна роса ускоряет рост всего сада на 15% до конца игры.',plus:'Приблизить',minus:'Отдалить',resetCam:'Вернуть камеру',energy:'Количество семян в коллекции',magic:'Запас воды острова',dress:'Выбрать цвет плаща духа',hand:'Свободная рука · ловить светлячков без посадки',houses:'Строить и улучшать укрытия за свет',pause:'Пауза и настройки'};
+ const hints={lightStock:LIGHT_HINT,waterStock:WATER_HINT,clear:'Убрать сухостой или освободить занятую грядку. Сорт сохраняется в дневнике.',pool:'Дополнительный водоём за 3 ветки. Можно выкопать до трёх.',shield:'Бесплатная защита от магии и расчистки. Повторный клик снимает щит.',journal:'Открытия, родословные сортов, наблюдения и фотографии.',plan:'Проверь корм, воду, грядки и равновесие.',cross:'Создай новый сорт из двух родительских семян.',wind:'Посмотри, как свежие семена наследуют свойства при сборе.',pond:'Одна роса ускоряет рост всего сада на 15% до конца игры.',plus:'Приблизить',minus:'Отдалить',resetCam:'Вернуть камеру',energy:'Количество семян в коллекции',magic:'Запас воды острова',dress:'Выбрать цвет плаща духа',hand:'Свободная рука · ловить светлячков без посадки',houses:'Строить и улучшать укрытия за свет',pause:'Пауза и настройки'};
  function describe(i){
  if(i<0)return '';
  if(s.eco){const p=plantAt(i);if(p)return lineFor(p).name+' · '+(p.progress===360?'Взрослое растение':Math.round(p.progress/3.6)+'% зрелости')+(p.batch?' · есть свежие семена':'');if(i===14)return s.source?'Родник восстановлен':'Разбуди родник';if([22,27].includes(i))return s.stream?'Ручей':'Открой русло';if(M.wild(s,i))return 'Сухостой · расчисти землю';if(M.CELLS.includes(i))return nearWater(i)?'Свободная земля у воды':'Свободная земля';if([0,35].includes(i))return 'Древняя арка';return 'Камни';}
@@ -2159,7 +2201,19 @@ function calendar11(){
  }
  return html
 }
-function map11(){const tiles=s.map.map((v,i)=>`<button data-cell="${i}" class="${plantAt(i)?'grown11':freeCells().includes(i)?'bare11':'fixed11'}">${plantAt(i)?safeText(lineFor(plantAt(i)).name):M.wild(s,i)?'Сухостой':freeCells().includes(i)?'Земля':greenAt(i)?'Трава':({0:'Руины',8:'Скала',14:'Родник',22:'Русло',27:'Русло',35:'Портал'})[i]}</button>`).join('');modal(`<h2>Вид сверху</h2><p>Выбери участок, чтобы отметить его.</p><div id="grid11">${tiles}</div><div class="actions">${cancel()}</div>`);bind('cancel',close);document.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{resetCamera();close();marked=[+b.dataset.cell];focus11=+b.dataset.cell})}
+function map11(){
+ const label=i=>plantAt(i)?lineFor(plantAt(i)).name:M.wild(s,i)?'Сухостой':freeCells().includes(i)?'Земля':greenAt(i)?'Трава':({0:'Руины',8:'Скала',14:'Родник',22:'Русло',27:'Русло',35:'Портал'})[i];
+ const tiles=s.map.map((_,i)=>`<button data-cell="${i}" aria-label="${cellName(i)} · ${safeText(label(i))}" class="${plantAt(i)?'grown11':freeCells().includes(i)?'bare11':'fixed11'}"><small>${cellName(i)}</small><span>${safeText(label(i))}</span></button>`).join('');
+ const direct=['clear','water','moss','mushroom'].includes(tool);
+ modal(`<h2>Вид сверху</h2><p>${direct?'Выбери участок для активного инструмента.':s.eco.restored?'Выбери арку, чтобы войти, или отметь другой участок.':'Выбери участок, чтобы отметить его.'}</p><div id="grid11" class="grid-v3">${tiles}</div><div class="actions">${cancel()}</div>`);
+ bind('cancel',close);
+ document.querySelectorAll('[data-cell]').forEach(button=>button.onclick=()=>{
+  const cell=+button.dataset.cell;
+  resetCamera();close();
+  if(direct||s.eco.restored&&[0,35].includes(cell)){action(cell);return}
+  marked=[cell];focus11=cell;
+ });
+}
 let focus11=-1,pinned11=null,windTimer11;
 function gust11(strong,result){
  const gust=$('gust11');
@@ -2194,13 +2248,25 @@ if(document.body){
 }
 
 // Prototype-only control remapping, after original toolbar initialization.
-for(const [key,label] of [['moss','Семена'],['mushroom','Сбор'],['tree','Осмотр'],['cross','Ростки'],['wind','Ветер']]){const b=document.querySelector(`[data-tool="${key}"]`);b.querySelector('span').textContent=label;b.querySelector('small').textContent=({moss:'Выбрать',mushroom:'Семян',tree:'Свойства',cross:'Скрестить',wind:'Адаптация'})[key];b.setAttribute('aria-label',label)}
+for(const [key,label] of [['moss','Семена'],['mushroom','Сбор'],['tree','Осмотр'],['cross','Ростки'],['wind','Ветер']]){
+ const button=document.querySelector(`[data-tool="${key}"]`);
+ button.querySelector('span').textContent=label;
+ button.setAttribute('aria-label',label);
+ const caption=button.querySelector('small');
+ if(key==='wind'){
+  caption.classList.add('wind-badge');
+  caption.innerHTML='<svg viewBox="0 0 124 20" aria-hidden="true" focusable="false"><text x="62" y="15" text-anchor="middle" textLength="111" lengthAdjust="spacingAndGlyphs">Наследование</text></svg>';
+  button.setAttribute('aria-label','Ветер · Наследование');
+ }else{
+  caption.textContent={moss:'Выбрать',mushroom:'Семян',tree:'Свойства',cross:'Скрестить'}[key];
+ }
+}
 for(const key of ['flower','pool','shield'])document.querySelector(`[data-tool="${key}"]`).hidden=true;
 $('houses').hidden=true;$('pond').hidden=true;$('undo').hidden=true;$('dress').hidden=true;
 $('energy').parentElement.title='';$('energy').parentElement.querySelector('img').alt='Семена';$('energy').parentElement.querySelector('img').src=images.icon_seed.src;
 $('magic').parentElement.title='Запас воды';$('magic').parentElement.querySelector('img').src=images.icon_drop.src;
 const timeControl=document.createElement('button');timeControl.textContent='×1';timeControl.title='Ускорить природные сутки';$('pause').before(timeControl);timeControl.onclick=()=>{speed=speed===1?3:1;timeControl.textContent='×'+speed};
-for(const b of document.querySelectorAll('.tool'))b.onclick=()=>choose(tool===b.dataset.tool?'hand':b.dataset.tool);
+for(const b of document.querySelectorAll('.tool'))b.onclick=()=>choose(tool===b.dataset.tool&&tool!=='moss'?'hand':b.dataset.tool);
 
 // DEV-08.3: use the full right column when the centered toolbar does not overlap.
 function layoutIslandHUD(){
@@ -2211,6 +2277,11 @@ function layoutIslandHUD(){
  const panelLeft=right-panel.getBoundingClientRect().width;
  const overlaps=c.right>panelLeft-8&&c.left<right+8;
  game.style.setProperty('--life-bottom',Math.ceil(overlaps?frame.bottom-c.top+10:10)+'px');
+ if(matchMedia('(max-width: 600px)').matches){
+  pane.classList.remove('life-compact','life-tight');
+  panel.style.zoom='1';
+  return;
+ }
  const available=frame.height-(k.bottom-frame.top+9)-(overlaps?frame.bottom-c.top+10:10);
  pane.classList.toggle('life-compact',available<470);
  pane.classList.toggle('life-tight',available<400);
@@ -2277,7 +2348,7 @@ function gardenUI(v){
    b=document.createElement('button');b.className='seedTag';
    b.innerHTML='<img alt="" src="'+images.icon_seed.src+'"><b></b>';
    b.onpointerdown=e=>beginSweep(e,i,true);
-   b.onclick=e=>{if(!e.detail&&!busy&&$('modal').hidden&&M.ecoHarvest(s.eco,i)){ping();refresh();toast('Семена собраны')}};
+   b.onclick=e=>{if(!e.detail&&!busy&&$('modal').hidden&&gatherSeeds(i)){ping();refresh();toast('Семена собраны')}};
    document.body.append(b);seedTags.set(i,b);
   }
   const tagScale=Math.max(1,Math.min(4.5,k/.93*Math.sqrt(v.scale/.762)));b.style.zoom=String(tagScale);

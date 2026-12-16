@@ -6,9 +6,19 @@ def embed(m):
  f=root/m[0]
  mime={".jpeg":"image/jpeg",".png":"image/png",".ttf":"font/ttf",".webm":"video/webm"}[f.suffix]
  return "data:"+mime+";base64,"+base64.b64encode(f.read_bytes()).decode()
-s=read("index.html").replace('<link rel="stylesheet" href="style.css">',"<style>"+read("style.css")+"</style>").replace('<script type="module" src="game.mjs"></script>','<script type="module">'+read("game.mjs")+"</script>")
+def factory(name, export):
+ source=read("../../../app/core/v3/"+name+".mjs")
+ source=re.sub(r"^import .*;\n", "", source, flags=re.MULTILINE)
+ source=re.sub(r"^export default .*;\n?", "", source, flags=re.MULTILINE)
+ return source.replace("export function "+export, "function "+export)
+
+game=re.sub(r"^import .*;\n", "", read("game.mjs"), flags=re.MULTILINE)
+marker="/* EDEN v3 factories */"
+factories=factory("breeding","createBreeding")+factory("session","createBreedingSession")
+game=game.replace(marker, marker+"\n"+factories)
+s=read("index.html").replace('<link rel="stylesheet" href="style.css">',"<style>"+read("style.css")+"</style>").replace('<script type="module" src="game.mjs"></script>','<script type="module">'+game+"</script>")
 s=re.sub(r"assets/[0-9]+_[A-Za-z0-9_-]+[.](?:png|jpeg|ttf|webm)",embed,s)
-dest=root/"dist"/"EDEN_Next.html"
+dest=root/"dist"/"EDEN_V3_Prototype.html"
 dest.parent.mkdir(exist_ok=True)
 dest.write_bytes(s.replace("\n","\r\n").encode("utf8"))
 print(dest)

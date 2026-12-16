@@ -1,0 +1,68 @@
+[
+  {
+    "line": "Златолист",
+    "kind": "variable",
+    "trajectories": 200,
+    "steps": 2000,
+    "offers": 1066,
+    "accepted": 761,
+    "changed": 761,
+    "downhill": 133,
+    "last": 0.05578855041600003
+  },
+  {
+    "line": "Златолист",
+    "kind": "stable",
+    "trajectories": 200,
+    "steps": 2000,
+    "offers": 118,
+    "accepted": 76,
+    "changed": 76,
+    "downhill": 1,
+    "last": 0.0005385097337851565
+  },
+  {
+    "line": "Медоцвет",
+    "kind": "variable",
+    "trajectories": 200,
+    "steps": 2000,
+    "offers": 1066,
+    "accepted": 592,
+    "changed": 592,
+    "downhill": 102,
+    "last": 0.05578855041600003
+  },
+  {
+    "line": "Медоцвет",
+    "kind": "stable",
+    "trajectories": 200,
+    "steps": 2000,
+    "offers": 118,
+    "accepted": 45,
+    "changed": 45,
+    "downhill": 0,
+    "last": 0.0005385097337851565
+  },
+  {
+    "line": "Серебряный мох",
+    "kind": "variable",
+    "trajectories": 200,
+    "steps": 2000,
+    "offers": 1066,
+    "accepted": 781,
+    "changed": 781,
+    "downhill": 189,
+    "last": 0.05578855041600003
+  },
+  {
+    "line": "Серебряный мох",
+    "kind": "stable",
+    "trajectories": 200,
+    "steps": 2000,
+    "offers": 118,
+    "accepted": 80,
+    "changed": 80,
+    "downhill": 5,
+    "last": 0.0005385097337851565
+  }
+]
