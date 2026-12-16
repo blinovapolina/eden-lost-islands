@@ -1,4 +1,4 @@
-EDEN: Lost Islands — v3
+EDEN: Lost Islands
 
 Автономная сборка: index.html. Исходники: source/.
 Полная инструкция, включая контрольный маршрут: ../../START_RU.md.
