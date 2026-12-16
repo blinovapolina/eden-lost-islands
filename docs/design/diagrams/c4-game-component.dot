@@ -1,23 +1,30 @@
 digraph G {
-graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="C4 · Компоненты игры",labelloc=t,splines=polyline,dpi=180];
-node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="C4 · Компоненты игры",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
 edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
-p [label="Игрок [Person]",shape=box,fillcolor="#e4f1e8"];
-ui [label="UI [Component]\nCanvas, HTML, карточки, дневник",shape=box,fillcolor="#e8f0f7"];
-time [label="Управление временем [Component]\nСобытия, refresh, сутки",shape=box,fillcolor="#e8f0f7"];
-M [label="M [Component в game.mjs]\necoPlant / ecoSearch / ecoCommit",shape=box,fillcolor="#e8f0f7"];
-S [label="SEARCH [Component в game.mjs]\nGA, SA, критерии",shape=box,fillcolor="#e8f0f7"];
-E [label="ECO [Component в game.mjs]\nadvance, validGenome",shape=box,fillcolor="#e8f0f7"];
-save [label="Сохранение [Component]\nsaved / save",shape=box,fillcolor="#e8f0f7"];
-ls [label="localStorage [External]\nJSON",shape=cylinder,fillcolor="#f0f2f4"];
-p -> ui [label="Действия / экран",style=solid];
-ui -> time [label="Пауза / сутки",style=solid];
-ui -> M [label="JS / действия и поиск",style=solid];
-time -> M [label="ecoStep",style=solid];
-M -> S [label="search",style=solid];
-M -> E [label="advance",style=solid];
-S -> E [label="validGenome",style=solid];
-ui -> save [label="JSON / состояние",style=solid];
-save -> ls [label="Storage API",style=solid];
-subgraph cluster_0 {label="Браузер — game.mjs";color="#91a5b4";ui;time;M;S;E;save;}
+
+player [label="Игрок [Person]",fillcolor="#e4f1e8"];
+ui [label="UI [Component]\ngame.mjs: Canvas, карточки, дневник"];
+time [label="Суточный цикл [Component]\nуправление временем"];
+session [label="V3 [Component]\nsession.mjs\npreviewCross / commitCross / harvest"];
+breeding [label="B [Component]\nbreeding.mjs\ncross / seedStep / batch"];
+M [label="M [Component]\necoPlant / ecoStep / ecoSnapshot"];
+S [label="SEARCH [Component]\nоценка, допустимость SA, RNG"];
+E [label="ECO [Component]\nadvance / validGenome"];
+save [label="Хранение [Component]\ndecodeSave / save"];
+ls [label="localStorage [Data store]\nJSON",shape=cylinder,fillcolor="#f0f2f4"];
+player -> ui [label="действия / экран"];
+ui -> session [label="выбор / сбор"];
+ui -> time [label="пауза / сутки"];
+ui -> save [label="состояние"];
+time -> M [label="ecoStep"];
+session -> breeding [label="сочетания / партия"];
+breeding -> S [label="S, RNG, soft"];
+breeding -> E [label="допустимость"];
+M -> E [label="advance"];
+S -> E [label="validGenome"];
+save -> M [label="ecoSnapshot"];
+save -> ls [label="Storage API"];
+{rank=same;time;session;save;} {rank=same;M;breeding;ls;}
+
 }

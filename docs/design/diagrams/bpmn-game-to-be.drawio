@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="TO-BE — игровая селекция">
+    <mxGraphModel dx="1200" dy="1000" page="1" pageWidth="1200" pageHeight="1000" grid="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="BPMN · TO-BE — игровая селекция и наследование" style="text;html=0;align=center;fontSize=23;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="8" width="1160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="laneu" value="Игрок" style="swimlane;horizontal=1;startSize=39;html=0;fillColor=#e8f0f7;swimlaneFillColor=white;strokeColor=#91a5b4;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="32" y="64" width="545" height="875" as="geometry" />
+        </mxCell>
+        <mxCell id="lanesys" value="Информационная система EDEN" style="swimlane;horizontal=1;startSize=39;html=0;fillColor=#e8f0f7;swimlaneFillColor=white;strokeColor=#91a5b4;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="577" y="64" width="591" height="875" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="" style="ellipse;aspect=fixed;fillColor=white;strokeColor=#526a7d;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="281" y="118" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="choose" value="Выбрать двух родителей&#10;с доступными семенами" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="151" y="184" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="preview" value="Сформировать варианты&#10;по seed; проверить гены" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="729" y="184" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="select" value="Сравнить сочетания&#10;и выбрать потомка" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="151" y="294" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm" value="×" style="rhombus;whiteSpace=wrap;html=0;fillColor=#fff1d9;strokeColor=#526a7d;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="271" y="383" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" value="Проверить контекст;&#10;списать 2 семени, выдать 1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="729" y="383" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cancel" value="Отмена&#10;без затрат" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="55" y="483" width="135" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="endcancel" value="" style="ellipse;aspect=fixed;fillColor=white;strokeColor=#526a7d;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="103" y="571" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="grow" value="Посадить семя;&#10;дождаться зрелости" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="225" y="483" width="305" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="tick" value="Рассчитать сутки;&#10;сформировать свежую партию" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="729" y="483" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="collect" value="Собрать семена&#10;зрелого растения" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="225" y="601" width="305" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="harvest" value="Шаг SA для каждого семени;&#10;охлаждение; очистить партию" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="729" y="601" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="observe" value="Оценить потомство и сад" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="225" y="711" width="305" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="store" value="Обновить коллекцию&#10;и сохранить состояние" style="rounded=1;arcSize=15;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="729" y="711" width="300" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="continue" value="×" style="rhombus;whiteSpace=wrap;html=0;fillColor=#fff1d9;strokeColor=#526a7d;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="347" y="799" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="" style="ellipse;aspect=fixed;fillColor=white;strokeColor=#526a7d;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="358" y="890" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="start" target="choose" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="choose" target="preview" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="preview" target="select" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="879" y="272" />
+              <mxPoint x="301" y="272" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="select" target="confirm" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="Да" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="confirm" target="commit" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="Нет / отмена" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="confirm" target="cancel" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="122" y="413" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="cancel" target="endcancel" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="commit" target="grow" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="879" y="465" />
+              <mxPoint x="377" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="grow" target="tick" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="tick" target="collect" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="879" y="580" />
+              <mxPoint x="377" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="collect" target="harvest" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="harvest" target="store" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="store" target="observe" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="observe" target="continue" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="Нет" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="continue" target="end" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="Да — новый цикл" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;strokeWidth=1.5;endArrow=block;fontSize=13;" edge="1" source="continue" target="choose" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="43" y="829" />
+              <mxPoint x="43" y="217" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,2 +1,156 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net"><diagram name="uml-package"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1311" pageHeight="415"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="title" value="UML · Пакеты и зависимости" style="text;html=0;align=center;fontSize=18;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1"><mxGeometry as="geometry" x="10" y="5" width="1291.75" height="28" /></mxCell><mxCell id="src" value="app/src&#10;next-cli, runner, validation, checks" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="29.998199999999997" y="197.99976" width="342.0036" height="60.00048" /></mxCell><mxCell id="core" value="app/core/next&#10;ECO, SEARCH, M" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="540.0024" y="325.49976" width="182.99519999999998" height="60.00048" /></mxCell><mxCell id="tests" value="app/tests&#10;модульные и CLI проверки" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#e4f1e8;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="298.49940000000004" y="70.49976" width="285.0012" height="60.00048" /></mxCell><mxCell id="data" value="app/data&#10;контрольные JSON" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#f0f2f4;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="543.0024" y="197.99976" width="209.9952" height="60.00048" /></mxCell><mxCell id="exp" value="experiments&#10;поиск и стратегии" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#e4f1e8;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="668.9982" y="70.49976" width="207.0036" height="60.00048" /></mxCell><mxCell id="browser" value="Игровые исходники&#10;game.mjs, UI, assets" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="1061.2482" y="197.99976" width="220.5036" height="60.00048" /></mxCell><mxCell id="parity" value="tools&#10;verify_next_modules" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#e4f1e8;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="987.7494" y="70.49976" width="217.50119999999998" height="60.00048" /></mxCell><mxCell id="edge0" value="«import»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="src" target="core"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge1" value="«use»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="tests" target="src"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge2" value="«import»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="tests" target="core"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge3" value="«read»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="tests" target="data"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge4" value="«import»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="exp" target="core"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge5" value="«read»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="exp" target="data"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge6" value="«import»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="parity" target="core"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge7" value="«read»" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="parity" target="browser"><mxGeometry as="geometry" relative="1" /></mxCell></root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net">
+  <diagram name="UML · Пакеты и зависимости">
+    <mxGraphModel dx="1597" dy="575" grid="1" page="1" pageWidth="1617" pageHeight="595">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UML · Пакеты и зависимости" style="text;html=0;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0.00" y="3.00" width="1597.75" height="30.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="app/src&#10;CLI, runner, validation, checks" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e8f0f7;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="20.00" y="278.00" width="304.50" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="app/core/next&#10;ECO, SEARCH, M" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e8f0f7;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="745.25" y="495.50" width="183.00" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="app/core/v3&#10;breeding, session" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e8f0f7;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="893.75" y="365.00" width="189.00" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="app/tests&#10;модульные и сессионные тесты" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e4f1e8;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="250.25" y="60.50" width="336.00" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="app/data&#10;контрольные JSON" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#f0f2f4;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="569.75" y="191.00" width="210.00" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="experiments&#10;CLI и наследование" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e4f1e8;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="773.75" y="60.50" width="219.00" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="prototype/eden-next/source&#10;game.mjs, build.py, UI, assets" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e8f0f7;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="1037.00" y="191.00" width="301.50" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="tools&#10;verify_v3_modules" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e4f1e8;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="1314.50" y="60.50" width="199.50" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="prototype/eden-next/index.html&#10;автономная сборка" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#f0f2f4;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="1162.25" y="365.00" width="318.00" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="«import»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="227.67" y="372.26" />
+              <mxPoint x="274.25" y="425.00" />
+              <mxPoint x="341.75" y="468.50" />
+              <mxPoint x="589.12" y="496.24" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="«import»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n3" target="n2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="932.03" y="443.81" />
+              <mxPoint x="902.84" y="468.38" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="«use»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n4" target="n1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="325.72" y="134.27" />
+              <mxPoint x="296.75" y="147.50" />
+              <mxPoint x="238.50" y="221.88" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="«import»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n4" target="n2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="433.83" y="167.06" />
+              <mxPoint x="451.25" y="251.00" />
+              <mxPoint x="505.25" y="338.00" />
+              <mxPoint x="680.45" y="436.30" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="«import»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n4" target="n3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="448.70" y="167.06" />
+              <mxPoint x="482.75" y="251.00" />
+              <mxPoint x="790.25" y="338.00" />
+              <mxPoint x="835.79" y="350.76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="«read»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="514.92" y="140.06" />
+              <mxPoint x="566.78" y="165.83" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="«import»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n6" target="n2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="872.01" y="196.34" />
+              <mxPoint x="850.29" y="398.18" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="«import»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n6" target="n3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="912.29" y="175.38" />
+              <mxPoint x="953.35" y="293.27" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="«import / embed»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n7" target="n3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1115.78" y="264.77" />
+              <mxPoint x="1093.25" y="278.00" />
+              <mxPoint x="1052.15" y="323.21" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="«build»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1232.62" y="279.98" />
+              <mxPoint x="1267.49" y="324.65" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="«compare»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n8" target="n2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1449.32" y="149.87" />
+              <mxPoint x="1474.25" y="191.00" />
+              <mxPoint x="1499.75" y="365.00" />
+              <mxPoint x="1499.75" y="425.00" />
+              <mxPoint x="1126.14" y="480.79" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="«read»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n8" target="n7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1329.17" y="139.90" />
+              <mxPoint x="1283.86" y="165.40" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="«compare»" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n8" target="n9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1388.53" y="175.38" />
+              <mxPoint x="1352.16" y="293.27" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

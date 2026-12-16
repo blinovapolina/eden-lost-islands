@@ -1,22 +1,28 @@
 digraph G {
-graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="UML · Логические типы и интерфейс поиска",labelloc=t,splines=polyline,dpi=180];
-node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="UML · Логические типы и интерфейсы",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
 edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
-state [label="«datatype» IslandState\n──────────────\nday, water, animals, window\nlines[], plants[], runs[]",shape=box,fillcolor="#e8f0f7"];
-line [label="«datatype» Line\n──────────────\nid, name, g, count, parents[]",shape=box,fillcolor="#e8f0f7"];
-plant [label="«datatype» Plant\n──────────────\ncell, line, progress, stress\nbatch, batchDay",shape=box,fillcolor="#e8f0f7"];
-genome [label="«datatype» Genome\n──────────────\nwater, yield, nutrition, growth\nseeds, drought, size",shape=box,fillcolor="#e8f0f7"];
-search [label="«interface» Search\n──────────────\nsearch(request): SearchResult",shape=box,fillcolor="#e4f1e8"];
-ga [label="«function» genetic\nродители, цель, budget",shape=box,fillcolor="#e8f0f7"];
-sa [label="«function» annealing\nисходный генотип, strength",shape=box,fillcolor="#e8f0f7"];
-res [label="«datatype» SearchResult\n──────────────\nrunId, status, best, offspring\nnfe, trace",shape=box,fillcolor="#e8f0f7"];
+
+state [label="«datatype» IslandState\n──────────────\nday, water, animals, window\nlines[], plants[], crosses"];
+line [label="«datatype» Line\n──────────────\nid, name, g, count, parents[]\ntemperature, cooling, generation"];
+plant [label="«datatype» Plant\n──────────────\ncell, line, progress, stress\nbatch, batchDay"];
+genome [label="«datatype» Genome\n──────────────\nwater, yield, nutrition, growth\nseeds, drought, size"];
+session [label="«interface» BreedingSession\n──────────────\npreviewCross(): PreviewCross\ncommitCross(): IslandState\nharvest(): HarvestResult",fillcolor="#e4f1e8"];
+b [label="«interface» Breeding\n──────────────\ncross(): Option[]\nseedStep(): {child,trace}",fillcolor="#e4f1e8"];
+preview [label="«datatype» PreviewCross\n──────────────\nids, seed, context, options[]"];
+trace [label="«datatype» SeedTrace\n──────────────\ngoal, delta, probability, accepted\ntemperature, nextTemperature, nfe"];
+search [label="«interface» Search (CLI)\n──────────────\nsearch(request): SearchResult",fillcolor="#fff1d9"];
+res [label="«datatype» SearchResult\n──────────────\nbest, offspring, nfe, trace"];
 state -> line [label="1 : 1..*",dir=both,arrowtail=diamond,arrowhead=none];
 state -> plant [label="1 : 0..6",dir=both,arrowtail=diamond,arrowhead=none];
 line -> genome [label="1 : 1",dir=both,arrowtail=diamond,arrowhead=none];
-plant -> line [label="0..* : 1 / line",style=solid];
-search -> ga [label="делегирует",style=dashed,arrowhead=vee];
-search -> sa [label="делегирует",style=dashed,arrowhead=vee];
+plant -> line [label="0..* : 1"];
+session -> state [label="использует",style=dashed,arrowhead=vee];
+session -> b [label="делегирует",style=dashed,arrowhead=vee];
+session -> preview [label="возвращает",style=dashed,arrowhead=vee];
+b -> trace [label="возвращает",style=dashed,arrowhead=vee];
+b -> line [label="использует",style=dashed,arrowhead=vee];
 search -> res [label="возвращает",style=dashed,arrowhead=vee];
-search -> state [label="использует",style=dashed,arrowhead=vee];
-{rank=same; state; search;}
+{rank=same;state;session;search;}
+
 }

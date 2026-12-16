@@ -1,42 +1,22 @@
 digraph G {
-graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="UML · Деятельность оркестратора",labelloc=t,splines=polyline,dpi=180];
-node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="UML · Деятельность игрового контура",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
 edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+
 start [label="",shape=circle,fillcolor="#263c4b",width=.18,height=.18,fixedsize=true];
-read [label="Прочитать JSON, валидировать",shape=box,fillcolor="#e8f0f7"];
-valid [label="Допустим?",shape=diamond,fillcolor="#fff1d9"];
-mode [label="chain?",shape=diamond,fillcolor="#fff1d9"];
-single [label="GA или SA + checkRun",shape=box,fillcolor="#e8f0f7"];
-ga [label="GA + контроль",shape=box,fillcolor="#e8f0f7"];
-off [label="Есть потомок?",shape=diamond,fillcolor="#fff1d9"];
-grow [label="Подтвердить, посадить,\nвырастить до партии",shape=box,fillcolor="#e8f0f7"];
-batch [label="Есть партия?",shape=diamond,fillcolor="#fff1d9"];
-sa [label="SA + контроль",shape=box,fillcolor="#e8f0f7"];
-new [label="Есть потомок?",shape=diamond,fillcolor="#fff1d9"];
-again [label="Подтвердить SA; GA;\nподтвердить при наличии",shape=box,fillcolor="#e8f0f7"];
-stop [label="Зафиксировать причину\nдосрочного завершения",shape=box,fillcolor="#f0f2f4"];
-report [label="Отчёт, проверки, JSON\nexit 0",shape=box,fillcolor="#e4f1e8"];
-error [label="stderr; exit 2",shape=box,fillcolor="#fff1d9"];
+act [label="Выбрать действие в саду",style="rounded,filled"];
+cross [label="Скрещивание?",shape=diamond,fillcolor="#fff1d9"];
+parents [label="Выбрать двух родителей\nс доступными семенами",style="rounded,filled"];
+preview [label="Предложить до 3 сочетаний\nV3.previewCross",style="rounded,filled"];
+confirm [label="Выбран потомок?",shape=diamond,fillcolor="#fff1d9"];
+commit [label="V3.commitCross\n2 семени → 1; проверка контекста",style="rounded,filled"];
+plant [label="Посадить / ухаживать / ждать\nM.ecoStep: сутки",style="rounded,filled"];
+fresh [label="Есть свежая партия\nи выбран сбор?",shape=diamond,fillcolor="#fff1d9"];
+harvest [label="V3.harvest: для каждого семени\nB.seedStep → T′=αT; очистить batch",style="rounded,filled"];
+save [label="Сохранить, обновить ресурсы\nи коллекцию",style="rounded,filled"];
+win [label="Сад устойчив?",shape=diamond,fillcolor="#fff1d9"];
+finish [label="Арка и завершение истории",style="rounded,filled",fillcolor="#e4f1e8"];
 end [label="",shape=doublecircle,fillcolor="#263c4b",width=.18,height=.18,fixedsize=true];
-start -> read [label="",style=solid];
-read -> valid [label="",style=solid];
-valid -> mode [label="да",style=solid];
-valid -> error [label="нет",style=solid];
-mode -> single [label="нет",style=solid];
-mode -> ga [label="да",style=solid];
-ga -> off [label="",style=solid];
-off -> grow [label="да",style=solid];
-off -> stop [label="нет",style=solid];
-grow -> batch [label="",style=solid];
-batch -> sa [label="да",style=solid];
-batch -> stop [label="нет / гибель",style=solid];
-sa -> new [label="",style=solid];
-new -> again [label="да",style=solid];
-new -> stop [label="нет",style=solid];
-again -> report [label="",style=solid];
-single -> report [label="",style=solid];
-stop -> report [label="",style=solid];
-report -> end [label="",style=solid];
-error -> end [label="",style=solid];
-{rank=same;single;ga;}
+start -> act; act -> cross; cross -> parents [label="да"]; cross -> plant [label="нет"]; parents -> preview; preview -> confirm; confirm -> commit [label="да"]; confirm -> act [label="отмена",constraint=false]; commit -> plant; plant -> fresh; fresh -> harvest [label="да"]; fresh -> save [label="нет"]; harvest -> save; save -> win; win -> act [label="нет",constraint=false];win -> finish [label="да"];finish -> end;
+
 }

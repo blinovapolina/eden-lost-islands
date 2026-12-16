@@ -1,0 +1,17 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="EDEN · Игровой цикл восстановления",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+
+start [label="Начало партии\nРодник, русло, первый посев",style="rounded,filled",fillcolor="#e4f1e8"];
+watch [label="Оценить воду, корм, животных\nи состав коллекции"];
+select [label="Интерактивный GA\n2 родителя → до 3 сочетаний\nИгрок сохраняет 1 потомка"];
+plant [label="Посадка и рост\nСуточный экологический переход"];
+batch [label="Свежая партия\nдоступна для сбора"];
+sa [label="Автоматический SA для каждого семени\nПредложение → оценка → принятие\nT′=αT"];
+collection [label="Охлаждённые семенные линии\nСбор очищает партию",fillcolor="#e4f1e8"];
+win [label="5 устойчивых суток?",shape=diamond,fillcolor="#fff1d9"];
+finish [label="Арка, финал, осмотр сада",style="rounded,filled",fillcolor="#e4f1e8"];
+start -> watch;watch -> select [label="селекция"];watch -> plant [label="уход / посев"];select -> plant [label="выбранное семя"];plant -> batch [label="зрелость"];batch -> sa [label="сбор"];sa -> collection; collection -> watch [label="дальнейший отбор",constraint=false]; plant -> win [label="экологическое состояние"];win -> watch [label="нет",constraint=false];win -> finish [label="да"];
+
+}

@@ -1,21 +1,30 @@
 digraph G {
-graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.32",ranksep="0.46",fontname="DejaVu Sans",fontsize=17,label="UML · Пакеты и зависимости",labelloc=t,splines=polyline,dpi=180];
-node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled];
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="UML · Пакеты и зависимости",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
 edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
-src [label="app/src\nnext-cli, runner, validation, checks",shape=folder,fillcolor="#e8f0f7"];
-core [label="app/core/next\nECO, SEARCH, M",shape=folder,fillcolor="#e8f0f7"];
-tests [label="app/tests\nмодульные и CLI проверки",shape=folder,fillcolor="#e4f1e8"];
+
+src [label="app/src\nCLI, runner, validation, checks",shape=folder];
+core [label="app/core/next\nECO, SEARCH, M",shape=folder];
+b [label="app/core/v3\nbreeding, session",shape=folder];
+tests [label="app/tests\nмодульные и сессионные тесты",shape=folder,fillcolor="#e4f1e8"];
 data [label="app/data\nконтрольные JSON",shape=folder,fillcolor="#f0f2f4"];
-exp [label="experiments\nпоиск и стратегии",shape=folder,fillcolor="#e4f1e8"];
-browser [label="Игровые исходники\ngame.mjs, UI, assets",shape=folder,fillcolor="#e8f0f7"];
-parity [label="tools\nverify_next_modules",shape=folder,fillcolor="#e4f1e8"];
+exp [label="experiments\nCLI и наследование",shape=folder,fillcolor="#e4f1e8"];
+browser [label="prototype/eden-next/source\ngame.mjs, build.py, UI, assets",shape=folder];
+parity [label="tools\nverify_v3_modules",shape=folder,fillcolor="#e4f1e8"];
+html [label="prototype/eden-next/index.html\nавтономная сборка",shape=folder,fillcolor="#f0f2f4"];
 src -> core [label="«import»",style=dashed,arrowhead=vee];
+b -> core [label="«import»",style=dashed,arrowhead=vee];
 tests -> src [label="«use»",style=dashed,arrowhead=vee];
+tests -> b [label="«import»",style=dashed,arrowhead=vee];
 tests -> core [label="«import»",style=dashed,arrowhead=vee];
 tests -> data [label="«read»",style=dashed,arrowhead=vee];
+exp -> b [label="«import»",style=dashed,arrowhead=vee];
 exp -> core [label="«import»",style=dashed,arrowhead=vee];
-exp -> data [label="«read»",style=dashed,arrowhead=vee];
-parity -> core [label="«import»",style=dashed,arrowhead=vee];
+browser -> b [label="«import / embed»",style=dashed,arrowhead=vee];
+browser -> html [label="«build»",style=dashed,arrowhead=vee];
 parity -> browser [label="«read»",style=dashed,arrowhead=vee];
+parity -> core [label="«compare»",style=dashed,arrowhead=vee];
+parity -> html [label="«compare»",style=dashed,arrowhead=vee];
 {rank=same;tests;exp;parity;}
+
 }

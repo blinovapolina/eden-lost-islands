@@ -1,2 +1,86 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net"><diagram name="c4-container"><mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="768" pageHeight="457"><root><mxCell id="0" /><mxCell id="1" parent="0" /><mxCell id="title" value="C4 · Контейнеры EDEN" style="text;html=0;align=center;fontSize=18;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1"><mxGeometry as="geometry" x="10" y="5" width="748.0" height="28" /></mxCell><mxCell id="u" value="Игрок / аналитик [Person]" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#e4f1e8;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="44.997600000000006" y="73.5" width="276.0048" height="54.0" /></mxCell><mxCell id="game" value="Игра [Container]&#10;Браузер: JS, Canvas, HTML/CSS&#10;Встроенные ECO, SEARCH, M" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="30.002399999999994" y="198.00006" width="317.9952" height="79.49988" /></mxCell><mxCell id="cli" value="Решатель [Container]&#10;Node.js / ESM&#10;Выделенные ECO, SEARCH, M" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#e8f0f7;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="429.00059999999996" y="198.00006" width="308.9988" height="79.49988" /></mxCell><mxCell id="storage" value="Сохранение [Data store]&#10;localStorage / JSON" style="shape=cylinder;whiteSpace=wrap;html=0;fillColor=#f0f2f4;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="59.24880000000002" y="344.99994" width="259.50239999999997" height="82.50012" /></mxCell><mxCell id="fs" value="Файлы [External]&#10;JSON, CSV, журнал" style="shape=cylinder;whiteSpace=wrap;html=0;fillColor=#f0f2f4;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="479.24760000000003" y="344.99994" width="208.5048" height="82.50012" /></mxCell><mxCell id="repo" value="Исходники и тесты [Files]&#10;Сверка математических блоков" style="shape=folder;whiteSpace=wrap;html=0;fillColor=#f0f2f4;strokeColor=#526a7d;fontSize=13;" vertex="1" parent="1"><mxGeometry as="geometry" x="361.50059999999996" y="70.49976" width="335.9988" height="60.00048" /></mxCell><mxCell id="edge0" value="События / экран" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;" edge="1" parent="1" source="u" target="game"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge1" value="node / путь к JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;" edge="1" parent="1" source="u" target="cli"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge2" value="getItem / setItem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;" edge="1" parent="1" source="game" target="storage"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge3" value="FS / stdout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;" edge="1" parent="1" source="cli" target="fs"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge4" value="HTML / исходники" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="repo" target="game"><mxGeometry as="geometry" relative="1" /></mxCell><mxCell id="edge5" value="ESM / проверка" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#526a7d;endArrow=block;fontSize=11;dashed=1;endArrow=open;" edge="1" parent="1" source="repo" target="cli"><mxGeometry as="geometry" relative="1" /></mxCell></root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net">
+  <diagram name="C4 · Контейнеры EDEN">
+    <mxGraphModel dx="701" dy="437" grid="1" page="1" pageWidth="721" pageHeight="457">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4 · Контейнеры EDEN" style="text;html=0;align=center;verticalAlign=middle;fontSize=23;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0.00" y="3.00" width="701.50" height="30.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Игрок / аналитик [Person]" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e4f1e8;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="20.00" y="63.50" width="276.00" height="54.00" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Игра [Container]&#10;Браузер: JS, Canvas, HTML/CSS&#10;ECO, SEARCH, M; B, V3" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e8f0f7;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="21.50" y="188.00" width="318.00" height="79.50" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Решатель [Container]&#10;Node.js / ESM&#10;ECO, SEARCH, M" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#e8f0f7;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="429.50" y="188.00" width="234.00" height="79.50" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="Сохранение [Data store]&#10;localStorage / JSON" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#f0f2f4;shape=cylinder3;" vertex="1" parent="1">
+          <mxGeometry x="50.75" y="335.00" width="259.50" height="82.50" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="Файлы [External]&#10;JSON, CSV, журнал" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#f0f2f4;shape=cylinder3;" vertex="1" parent="1">
+          <mxGeometry x="442.25" y="335.00" width="208.50" height="82.50" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Исходники и тесты [Files]&#10;Фабрики, сборщик и паритет" style="whiteSpace=wrap;html=0;strokeColor=#526a7d;strokeWidth=1.4;fontColor=#243747;fontSize=16;align=center;verticalAlign=middle;fillColor=#f0f2f4;shape=folder;tabWidth=40;tabHeight=15;tabPosition=left;" vertex="1" parent="1">
+          <mxGeometry x="343.25" y="60.50" width="310.50" height="60.00" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="События / экран" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="91.93" y="131.65" />
+              <mxPoint x="68.00" y="146.00" />
+              <mxPoint x="68.00" y="162.50" />
+              <mxPoint x="83.62" y="171.35" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="node / путь к JSON" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;" edge="1" parent="1" source="n3" target="n5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="205.93" y="137.98" />
+              <mxPoint x="231.50" y="162.50" />
+              <mxPoint x="331.37" y="182.70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="getItem / setItem" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;" edge="1" parent="1" source="n4" target="n6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180.50" y="285.17" />
+              <mxPoint x="180.50" y="305.82" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="FS / stdout" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="546.50" y="285.17" />
+              <mxPoint x="546.50" y="305.82" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="HTML / исходники" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n8" target="n4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="417.50" y="140.19" />
+              <mxPoint x="380.00" y="162.50" />
+              <mxPoint x="348.68" y="172.50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="ESM / проверка" style="edgeStyle=none;rounded=0;html=0;strokeColor=#526a7d;fontColor=#243747;fontSize=13;endArrow=block;endFill=1;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="n8" target="n5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="548.11" y="133.53" />
+              <mxPoint x="563.00" y="146.00" />
+              <mxPoint x="563.00" y="162.50" />
+              <mxPoint x="561.42" y="168.58" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
