@@ -17,7 +17,15 @@
 
 ## Быстрый запуск
 
-Node.js 22.16.0 / 22.14.0; внешних npm-пакетов не требуется. Из корня репозитория:
+**Игра:** откройте [prototype/eden-next/index.html](prototype/eden-next/index.html) в современном браузере или запустите из корня репозитория:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Перейдите по адресу <http://127.0.0.1:8000/prototype/eden-next/>. [Инструкция игры](prototype/eden-next/README_RU.txt), [краткое руководство](START_RU.md).
+
+**Вычислительный решатель.** Node.js 22.16.0 / 22.14.0; внешних npm-пакетов не требуется. Из корня репозитория:
 
 ```sh
 node app/src/next-cli.mjs app/data/next-ga.json
@@ -75,7 +83,7 @@ node --test app/tests/next-core.test.mjs app/tests/next-cli.test.mjs
 
 [Отчёт по методам оптимизации](docs/reports/metopt.pdf).
 
-[Игровые исходники](https://github.com/blinovapolina/eden-lost-islands/tree/feature/eden-2.0/prototype/eden-next) и автономная игра размещены в игровой ветке. Вычислительный решатель запускается независимо. В браузере математические блоки находятся внутри игрового исходника; CLI импортирует их выделенные эквивалентные модули. Проверка эквивалентности выполняется инструментом `tools/verify_next_modules.mjs`. [Утверждённый мини-ГДД](docs/mini-gdd.md).
+[Автономная игра](prototype/eden-next/index.html), [игровые исходники](prototype/eden-next/source/) и [вычислительный решатель](app/) размещены в одном репозитории. Вычислительный решатель запускается независимо. В браузере математические блоки находятся внутри игрового исходника; CLI импортирует их выделенные эквивалентные модули. Проверка эквивалентности: `node tools/verify_next_modules.mjs prototype/eden-next/source/game.mjs`. Совпадение трёх математических блоков и результаты 180 проверок GA, 60 SA и 30 суточных переходов подтверждены. Это не заменяет проверку полного пользовательского маршрута в браузере. [Утверждённый мини-ГДД](docs/mini-gdd.md).
 
 ## Структура репозитория
 
@@ -83,7 +91,8 @@ node --test app/tests/next-core.test.mjs app/tests/next-cli.test.mjs
 .
 ├── README.md
 ├── CHANGELOG.md
-├── index.html                 # Браузерный интерфейс
+├── index.html                 # Историческая сборка RC14
+├── prototype/eden-next/       # Игровое приложение и его исходники
 ├── app/
 │   ├── README.md
 │   ├── requirements.txt
@@ -100,7 +109,8 @@ node --test app/tests/next-core.test.mjs app/tests/next-cli.test.mjs
 │   ├── 05_example.md
 │   ├── 06_conclusion.md
 │   ├── diagrams/            # Схемы ГОСТ
-│   └── design/              # Design Document и проектные диаграммы
+│   ├── design/              # Design Document и проектные диаграммы
+│   └── reports/             # Отчёты МетОпт и ПрИС
 ├── experiments/             # Скрипты, результаты, графики
 ├── assets/                  # Игровые ресурсы
 ├── mini-game/               # Ранняя браузерная мини-игра
