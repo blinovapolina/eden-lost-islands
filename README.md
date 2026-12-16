@@ -17,13 +17,13 @@
 
 ## Быстрый запуск
 
-**Игра:** откройте [prototype/eden-next/index.html](prototype/eden-next/index.html) в современном браузере или запустите из корня репозитория:
+**Игра:** откройте [index.html](index.html) в современном браузере (он перенаправляет в [игровое приложение](prototype/eden-next/index.html)) или запустите из корня репозитория:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Перейдите по адресу <http://127.0.0.1:8000/prototype/eden-next/>. [Инструкция игры](prototype/eden-next/README_RU.txt), [краткое руководство](START_RU.md).
+Перейдите по адресу <http://127.0.0.1:8000/> или непосредственно <http://127.0.0.1:8000/prototype/eden-next/>. [Инструкция игры](prototype/eden-next/README_RU.txt), [краткое руководство](START_RU.md).
 
 **Вычислительный решатель.** Node.js 22.16.0 / 22.14.0; внешних npm-пакетов не требуется. Из корня репозитория:
 
@@ -91,7 +91,7 @@ node --test app/tests/next-core.test.mjs app/tests/next-cli.test.mjs
 .
 ├── README.md
 ├── CHANGELOG.md
-├── index.html                 # Историческая сборка RC14
+├── index.html                 # Вход в игровое приложение
 ├── prototype/eden-next/       # Игровое приложение и его исходники
 ├── app/
 │   ├── README.md
@@ -112,10 +112,12 @@ node --test app/tests/next-core.test.mjs app/tests/next-cli.test.mjs
 │   ├── design/              # Design Document и проектные диаграммы
 │   └── reports/             # Отчёты МетОпт и ПрИС
 ├── experiments/             # Скрипты, результаты, графики
-├── assets/                  # Игровые ресурсы
-├── mini-game/               # Ранняя браузерная мини-игра
+├── assets/                  # Графические материалы мини-ГДД
+├── mini-game/               # Мини-игра из первого этапа (мини-ГДД)
 └── tools/                   # Вспомогательные скрипты
 ```
+
+Действующий решатель расположен в `app/core/next/` и `app/src/next-*.mjs`. Файлы предыдущей вычислительной модели (`app/core/eco.mjs`, `search.mjs`, `store.mjs`, `app/src/cli.mjs`, `runner.mjs`, `validation.mjs`, `app/data/example-*.json` и связанные тесты) сохранены только для воспроизведения исторических проверок, упомянутых в отчётах. Они не используются текущей игрой или текущим решателем. Материалы ранних игровых сборок и прежние вычислительные эксперименты доступны в истории Git (в частности, коммит `272e11e`).
 
 Технологии: JavaScript (ES modules), Node.js, HTML/CSS для браузерного интерфейса, JSON для состояния и вычислительных данных, Markdown и Draw.io/SVG для документации. Сторонние библиотеки не требуются для вычислительного ядра.
 
