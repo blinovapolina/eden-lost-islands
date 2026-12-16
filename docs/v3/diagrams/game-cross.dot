@@ -1,0 +1,20 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="Интерактивное скрещивание",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+
+start [label="Начало",style="rounded,filled",fillcolor="#e4f1e8"];
+input [label="A, B, seed, запасы",shape=parallelogram];
+valid [label="Вход допустим?",shape=diamond,fillcolor="#fff1d9"];
+init [label="Пустое множество C;\nнаправление и разрез c=1…6"];
+next [label="Сформировать одноточечное\nсочетание"];
+good [label="Гены и бюджет\nдопустимы?",shape=diamond,fillcolor="#fff1d9"];
+add [label="Добавить уникальный g в C;\nT=(T_A+T_B)/2; α=(α_A+α_B)/2;\nk=1+max(k_A,k_B)"];
+more [label="Остались сочетания?",shape=diamond,fillcolor="#fff1d9"];
+shuffle [label="Перемешать C по seed;\nвзять до 3 вариантов"];
+output [label="Варианты для выбора\nбез списания и ранжирования",shape=parallelogram];
+error [label="Диагностика входа",shape=parallelogram,fillcolor="#fff1d9"];
+end [label="Конец",style="rounded,filled",fillcolor="#e4f1e8"];
+start -> input;input -> valid;valid -> init [label="да"];valid -> error [label="нет"];init -> next;next -> good;good -> add [label="да"];good -> more [label="нет"];add -> more;more -> next [label="да",constraint=false];more -> shuffle [label="нет"];shuffle -> output;output -> end;error -> end;
+
+}

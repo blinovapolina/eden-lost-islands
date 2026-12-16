@@ -1,0 +1,19 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="Схема связанного игрового расчёта",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+
+start [label="Начало",style="rounded,filled",fillcolor="#e4f1e8"];
+input [label="Линии A, B; seed; запасы",shape=parallelogram];
+valid [label="Два допустимых\nродителя с запасом?",shape=diamond,fillcolor="#fff1d9"];
+ga [label=" | Интерактивное скрещивание | ",shape=record];
+choice [label="Выбор игрока\nПодтвердить семя?",shape=diamond,fillcolor="#fff1d9"];
+grow [label="Подтвердить, посадить,\nвырастить до свежей партии"];
+fresh [label="Свежая партия\nдоступна для сбора?",shape=diamond,fillcolor="#fff1d9"];
+sa [label=" | Отжиг семян | ",shape=record];
+out [label="Линии потомков; T′; α; k′;\nтрассы SA; новый снимок",shape=parallelogram];
+loop [label="Продолжить отбор?",shape=diamond,fillcolor="#fff1d9"];
+stop [label="Конец",style="rounded,filled",fillcolor="#e4f1e8"];
+start -> input; input -> valid;valid -> ga [label="да"];valid -> stop [label="нет"];ga -> choice;choice -> grow [label="да"];choice -> stop [label="отмена"];grow -> fresh;fresh -> sa [label="да"];fresh -> stop [label="нет"];sa -> out;out -> loop;loop -> input [label="да",constraint=false];loop -> stop [label="нет"];
+
+}

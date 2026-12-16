@@ -1,0 +1,25 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad="0.2",nodesep="0.35",ranksep="0.5",fontname="DejaVu Sans",fontsize=17,label="Отжиг семян",labelloc=t,splines=polyline,dpi=180];
+node [fontname="DejaVu Sans",fontsize=12,color="#526a7d",penwidth=1.2,margin="0.15,0.10",style=filled,shape=box,fillcolor="#e8f0f7"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#526a7d",arrowsize=.7];
+
+start [label="Начало",style="rounded,filled",fillcolor="#e4f1e8"];
+input [label="Родитель L, свежая партия b, seed",shape=parallelogram];
+valid [label="Вход и партия допустимы?",shape=diamond,fillcolor="#fff1d9"];
+init [label="i=1; список потомков пуст"];
+score [label="Фиксировать канал j; S_j(g);\nNFE=1; child=g"];
+offer [label="u₀ < T/0,20?",shape=diamond,fillcolor="#fff1d9"];
+neighbor [label="Перечислить допустимых соседей\n±1 одного гена"];
+exists [label="Есть сосед?",shape=diamond,fillcolor="#fff1d9"];
+calc [label="Выбрать соседа; S_j(g′); ΔS; NFE=2;\np=1 при ΔS≥0, иначе exp(ΔS/T)"];
+accept [label="u < p?",shape=diamond,fillcolor="#fff1d9"];
+change [label="child=g′"];
+cool [label="T′=αT; k′=k+1; α′=α;\nдобавить child и трассу; i=i+1"];
+more [label="i ≤ b?",shape=diamond,fillcolor="#fff1d9"];
+merge [label="Добавить семена в коллекцию;\nочистить batch"];
+out [label="Снимок, b семян, трассы",shape=parallelogram];
+err [label="Отказ без расходования",shape=parallelogram,fillcolor="#fff1d9"];
+end [label="Конец",style="rounded,filled",fillcolor="#e4f1e8"];
+start -> input;input -> valid;valid -> init [label="да"];valid -> err [label="нет"];init -> score;score -> offer;offer -> neighbor [label="да"];offer -> cool [label="нет"];neighbor -> exists;exists -> calc [label="да"];exists -> cool [label="нет"];calc -> accept;accept -> change [label="да"];accept -> cool [label="нет"];change -> cool;cool -> more;more -> score [label="да",constraint=false];more -> merge [label="нет"];merge -> out;out -> end;err -> end;
+
+}
